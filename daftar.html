@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Daftar Kelas — LPK MEY</title>
+<meta name="description" content="Formulir pendaftaran kelas LPK MEY — lembaga pelatihan tata kecantikan di Soreang, Kabupaten Bandung.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..700;1,8..60,200..700&display=swap" rel="stylesheet">
+<style>
+  :root{--blue:#1F52D6;--navy:#0F2457;--ice:#E6EEFF;--ice-2:#F1F6FF;--ink:#0B1220;--muted:#5A6478;--line:#E3E9F6;--hairline:#E3E9F6;--grad:linear-gradient(120deg,#1F52D6,#2F6BEA 55%,#7FA6F5)}
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:'Figtree',system-ui,sans-serif;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:640px;margin:0 auto;padding:0 24px}
+  header{background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--ink);text-decoration:none}
+  .brand .mark{width:30px;height:30px;border-radius:9px;background:var(--blue);display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px}
+  main{background:linear-gradient(160deg,var(--navy),#16337A 60%,#1F52D6 120%);color:#fff;padding:72px 0 88px;min-height:calc(100vh - 68px)}
+  h1{font-family:'Source Serif 4',serif;font-weight:300;font-size:clamp(34px,5vw,48px);line-height:1.12;letter-spacing:-.01em}
+  .lead{color:#DCE9FF;margin-top:14px;font-size:16px;max-width:520px}
+  form{background:#fff;color:var(--ink);border-radius:20px;padding:30px;margin-top:36px;box-shadow:0 24px 60px -30px rgba(0,0,0,.5)}
+  .field{margin-bottom:16px}
+  label{display:block;font-size:12.5px;font-weight:600;color:#33415C;margin-bottom:6px}
+  input,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:14.5px;color:var(--ink);background:#fff;transition:border-color .15s,box-shadow .15s}
+  input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,82,214,.14)}
+  .field-err{font-size:12px;color:#C22B2B;margin-top:6px;display:none}
+  form .btn{width:100%;justify-content:center;margin-top:6px}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--grad);color:#fff;font-weight:600;font-size:14px;padding:12px 22px;border-radius:999px;border:0;box-shadow:0 6px 18px -8px rgba(31,82,214,.45);cursor:pointer;transition:transform .15s,filter .15s;font-family:inherit}
+  .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .form-note{font-size:12.5px;color:var(--muted);margin-top:12px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav" style="max-width:1140px">
+    <a class="brand" href="/"><span class="mark">MEY</span> LPK MEY</a>
+    <a class="btn" href="https://wa.me/6285861133614?text=Halo%20LPK%20MEY%2C%20saya%20mau%20konsultasi%20gratis." target="_blank" rel="noopener" style="padding:9px 18px">Chat admin</a>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <h1>Sampai ketemu di kelas.</h1>
+    <p class="lead">Isi formulir, tim kami hubungi lewat WhatsApp untuk konsultasi gratis.</p>
+    <form id="form-daftar" novalidate>
+      <div class="field">
+        <label for="nama">Nama lengkap</label>
+        <input id="nama" name="nama" type="text" autocomplete="name" placeholder="Nama kamu" required>
+        <div class="field-err" id="err-nama">Isi nama dulu ya.</div>
+      </div>
+      <div class="field">
+        <label for="wa">Nomor WhatsApp</label>
+        <input id="wa" name="wa" type="tel" inputmode="numeric" autocomplete="tel" placeholder="08xx xxxx xxxx" required>
+        <div class="field-err" id="err-wa">Isi nomor WhatsApp yang aktif.</div>
+      </div>
+      <div class="field">
+        <label for="program">Program yang diminati</label>
+        <select id="program" name="program">
+          <option>Makeup Artist</option>
+          <option>Hair Do &amp; Styling</option>
+          <option>Perawatan Kulit &amp; Facial</option>
+          <option>Nail Art</option>
+        </select>
+      </div>
+      <button class="btn" type="submit">Kirim &amp; konsultasi gratis</button>
+      <p class="form-note">Terhubung langsung ke WhatsApp admin — tanpa biaya.</p>
+    </form>
+  </div>
+</main>
+<script>
+  const form = document.getElementById('form-daftar');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nama = form.nama.value.trim();
+    const wa = form.wa.value.replace(/[^0-9]/g, '');
+    document.getElementById('err-nama').style.display = nama ? 'none' : 'block';
+    document.getElementById('err-wa').style.display = wa.length >= 9 ? 'none' : 'block';
+    if (!nama || wa.length < 9) return;
+    const prog = form.program.value;
+    const text = encodeURIComponent(`Halo LPK MEY, saya ${nama}. Saya mau konsultasi soal program ${prog}.`);
+    const url = `https://wa.me/6285861133614?text=${text}`;
+    fetch('/api/daftar', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nama, wa, program: prog }) }).catch(() => {});
+    window.open(url, '_blank');
+    form.reset();
+  });
+</script>
+</body>
+</html>
