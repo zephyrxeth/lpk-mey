@@ -126,8 +126,6 @@
   .field-err{font-size:12px;color:#C22B2B;margin-top:6px;display:none}
   form .btn{width:100%;justify-content:center;margin-top:6px}
   .form-note{font-size:12.5px;color:var(--muted);margin-top:12px;text-align:center}
-  .ok{display:none;text-align:center;padding:18px 4px}
-  .ok .tick{width:44px;height:44px;border-radius:50%;background:var(--ice);color:var(--blue);display:grid;place-items:center;margin:0 auto 14px;font-size:20px}
   @media(max-width:900px){.daftar .grid{grid-template-columns:1fr;gap:32px}}
 
   /* footer */
@@ -347,7 +345,6 @@
 
 <script>
   const form = document.getElementById('form-daftar');
-  const ok = document.getElementById('ok');
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const nama = form.nama.value.trim();
@@ -364,13 +361,7 @@
     // simpan ke database (kalau gagal, tetap lanjut ke WA)
     fetch('/api/daftar', { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ nama, wa, program: prog }) }).catch(() => {});
-    Array.from(form.children).forEach(c => { if (c.id !== 'ok') c.style.display = 'none'; });
-    ok.style.display = 'block';
     window.open(url, '_blank');
-  });
-  document.getElementById('lagi').addEventListener('click', () => {
-    ok.style.display = 'none';
-    Array.from(form.children).forEach(c => { c.style.display = ''; });
     form.reset();
   });
   // FAQ: tutup yang lain saat satu dibuka
