@@ -296,7 +296,7 @@
       <h2 style="margin-top:10px">Sampai ketemu<br>di kelas.</h2>
       <p class="lead" style="margin-top:16px">Isi formulir, tim kami hubungi lewat WhatsApp untuk konsultasi gratis. Pendaftaran dibuka sampai [TANGGAL].</p>
       <div class="info">
-        <div>WhatsApp — <a href="https://wa.me/6281234567890" target="_blank" rel="noopener">chat langsung</a></div>
+        <div>WhatsApp — <a href="https://wa.me/6285861133614" target="_blank" rel="noopener">chat langsung</a></div>
         <div>Instagram — <a href="#" target="_blank" rel="noopener">@lpkmey</a></div>
         <div>Alamat — Jl. Terusan Soreang Cipatik No. 30, Kec. Soreang, Kab. Bandung</div>
       </div>
@@ -359,8 +359,11 @@
     if (bad) return;
     const prog = form.program.value;
     const text = encodeURIComponent(`Halo LPK MEY, saya ${nama}. Saya mau konsultasi soal program ${prog}.`);
-    const url = `https://wa.me/6281234567890?text=${text}`;
+    const url = `https://wa.me/6285861133614?text=${text}`;
     document.getElementById('wa-link').href = url;
+    // simpan ke database (kalau gagal, tetap lanjut ke WA)
+    fetch('/api/daftar', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nama, wa, program: prog }) }).catch(() => {});
     Array.from(form.children).forEach(c => { if (c.id !== 'ok') c.style.display = 'none'; });
     ok.style.display = 'block';
     window.open(url, '_blank');
