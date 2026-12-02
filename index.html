@@ -127,9 +127,7 @@
   .field-err{font-size:12px;color:#C22B2B;margin-top:6px;display:none}
   form .btn{width:100%;justify-content:center;margin-top:6px}
   .form-note{font-size:12.5px;color:var(--muted);margin-top:12px;text-align:center}
-  @media(max-width:900px){.daftar .grid{grid-template-columns:1fr;gap:32px}
-    .fgrid{grid-template-columns:1fr;gap:36px;padding-bottom:44px}
-    .fbase{padding:18px 0;flex-direction:column;gap:4px}}
+  @media(max-width:900px){.daftar .grid{grid-template-columns:1fr;gap:32px}}
 
   /* footer */
   footer{background:linear-gradient(165deg,#0F2457 0%,#0B1B44 100%);color:#fff;padding:72px 0 0;font-size:14px}
@@ -143,7 +141,13 @@
   .fhead{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8FA9E0;margin-bottom:16px}
   .fcol a{display:block;color:#DCE9FF;padding:5px 0;transition:color .15s}
   .fcol a:hover{color:#fff}
-  .fbase{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 24px;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px;color:#A9BCDF}
+  .fbase{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px;color:#A9BCDF}
+  @media(max-width:820px){
+    .fgrid{grid-template-columns:1fr 1fr;gap:32px 24px}
+    .fbrand{grid-column:1 / -1}
+    .faddr{font-size:12.5px}
+    .fbase{flex-direction:column;gap:4px;padding:18px 0}
+  }
 </style>
 </head>
 <body>
