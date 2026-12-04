@@ -193,7 +193,7 @@
       <p class="lead">Tingkatkan keterampilan, raih sertifikat pelatihan, dan wujudkan karier maupun usaha di bidang kecantikan bersama LPK MEY, Soreang, Kabupaten Bandung.</p>
       <div class="actions">
         <a class="btn" href="#program">Lihat program</a>
-        <a class="btn ghost" href="#daftar">Konsultasi gratis</a>
+        <a class="btn ghost" href="/daftar.html">Konsultasi gratis</a>
       </div>
       <p class="note">Instruktur tetap · Didampingi asesor kompetensi · Lanjut uji kompetensi bersama LSP mitra</p>
     </div>
@@ -359,22 +359,6 @@
 </footer>
 
 <script>
-  const form = document.getElementById('form-daftar');
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const nama = form.nama.value.trim();
-    const wa = form.wa.value.replace(/[^0-9]/g, '');
-    let bad = false;
-    document.getElementById('err-nama').style.display = nama ? 'none' : 'block';
-    document.getElementById('err-wa').style.display = wa.length >= 9 ? 'none' : 'block';
-    if (!nama || wa.length < 9) { bad = true; return; }
-    if (bad) return;
-    const prog = form.program.value;
-    const text = encodeURIComponent(`Halo LPK MEY, saya ${nama}. Saya mau konsultasi soal program ${prog}.`);
-    const url = `https://wa.me/6285861133614?text=${text}`;
-    // simpan ke database (kalau gagal, tetap lanjut ke WA)
-    fetch('/api/daftar', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ nama, wa, program: prog }) }).catch(() => {});
     window.open(url, '_blank');
     form.reset();
   });
@@ -429,13 +413,14 @@
     els.forEach((el, i) => {
       el.style.transform = 'translateX(' + dir + 'px)';
     });
-    requestAnimationFrame(() => requestAnimationFrame(() => {
+    els[0].offsetWidth; // reflow: pastiin posisi awal kebaca dulu
+    setTimeout(() => {
       els.forEach((el, i) => {
         el.style.transitionDelay = (i * .13 + .55) + 's, ' + (i * .13 + .55) + 's';
         el.style.opacity = '1';
         el.style.transform = 'none';
       });
-    }));
+    }, 90);
   })();
 </script>
 <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
