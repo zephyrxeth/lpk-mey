@@ -104,5 +104,12 @@
   f.classList.add('reveal');
   requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('in')));
 </script>
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && window.Lenis) {
+    const lenis = new Lenis({ lerp: .09, wheelMultiplier: 1, smoothWheel: true });
+    (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(0);
+  }
+</script>
 </body>
 </html>

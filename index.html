@@ -160,11 +160,15 @@
     .floaty{animation:none}
   }
   .curtain{position:fixed;inset:0;z-index:999;pointer-events:none;background:#F1F6FF;transform:translateY(0);animation:curtain .75s .08s cubic-bezier(.76,0,.24,1) forwards}
-  @keyframes curtain{to{transform:translateY(-101%)}}
+  @keyframes curtain{to{transform:translateX(101%)}}
   @media (prefers-reduced-motion: reduce){.curtain{display:none}}
+
+  /* slide-in entry: hero + ticker (batas), bawahnya reveal pop-up */
+  body[data-slide] .hero .grid > *, body[data-slide] .ticker{opacity:0;transition:opacity .75s ease, transform 1s cubic-bezier(.22,1,.36,1)}
+  body[data-slide].ready .hero .grid > *, body[data-slide].ready .ticker{opacity:1;transform:none}
 </style>
 </head>
-<body>
+<body data-slide="ltr">
 <div class="curtain" aria-hidden="true"></div>
 
 <header>
@@ -176,7 +180,8 @@
       <li><a href="#alur">Alur belajar</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <a class="btn" href="https://wa.me/6285861133614?text=Halo%20LPK%20MEY%2C%20saya%20mau%20daftar%20kelas." target="_blank" rel="noopener">Daftar sekarang</a>
+    <a class="btn ghost" href="https://mey-gate.vercel.app/">Mey Gate</a>
+      <a class="btn" href="https://wa.me/6285861133614?text=Halo%20LPK%20MEY%2C%20saya%20mau%20daftar%20kelas." target="_blank" rel="noopener">Daftar sekarang</a>
   </div>
 </header>
 
@@ -415,6 +420,30 @@
     }
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(px); }, { passive: true });
   })();
+</script>
+<script>
+  (function(){
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const dir = document.body.dataset.slide === 'ltr' ? -70 : 70;
+    const els = document.querySelectorAll('.hero .grid > *, .ticker');
+    els.forEach((el, i) => {
+      el.style.transform = 'translateX(' + dir + 'px)';
+    });
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      els.forEach((el, i) => {
+        el.style.transitionDelay = (i * .13 + .55) + 's, ' + (i * .13 + .55) + 's';
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      });
+    }));
+  })();
+</script>
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && window.Lenis) {
+    const lenis = new Lenis({ lerp: .09, wheelMultiplier: 1, smoothWheel: true });
+    (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(0);
+  }
 </script>
 </body>
 </html>
