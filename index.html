@@ -425,10 +425,7 @@
 </script>
 <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 <script>
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && window.Lenis) {
-    const lenis = new Lenis({ lerp: .16, wheelMultiplier: 1, smoothWheel: true });
-    (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(0);
-  }
+  // smooth scroll dinonaktifkan (native scrolling)
 </script>
 <script>
   // scroll-linked depth ala soundrenaline: tiap layer beda kecepatan
