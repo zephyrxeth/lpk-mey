@@ -141,7 +141,24 @@
     .faddr{font-size:12.5px}
     .fbase{flex-direction:column;gap:4px;padding:18px 0}
   }
-</style>
+
+  /* === motion & beauty layer === */
+  .ticker{overflow:hidden;border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);padding:18px 0;background:#FFFFFF}
+  .ticker-track{display:flex;gap:56px;width:max-content;padding-left:24px}
+  .ticker{justify-content:center;display:flex}
+  .tw{font-weight:700;font-size:15px;letter-spacing:-.01em;color:#1d1d1f;white-space:nowrap}
+  .ts{font-family:'Pinyon Script',cursive;font-size:26px;line-height:1;color:#1F52D6;white-space:nowrap}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+  .reveal.in{opacity:1;transform:none}
+  .wm{position:absolute;pointer-events:none;user-select:none;z-index:0}
+  section{position:relative}
+  section>.wrap{position:relative;z-index:1}
+  .floaty{animation:floaty 7s ease-in-out infinite alternate}
+  @keyframes floaty{from{transform:translateY(-6px) rotate(-.5deg)}to{transform:translateY(8px) rotate(.5deg)}}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .floaty{animation:none}
+  }</style>
 </head>
 <body>
 
@@ -191,7 +208,7 @@
   </div>
 </div>
 
-<section id="program">
+<section data-wm="Mey" id="program">
   <div class="wrap">
     <div class="sec-head">
       <div>
@@ -228,7 +245,7 @@
   </div>
 </section>
 
-<section class="about" id="tentang">
+<section class="about" data-wm="grace" id="tentang">
   <div class="wrap grid">
     <div>
       <h2 style="margin-top:10px">Lembaga pelatihan<br>kecantikan.</h2>
@@ -255,7 +272,7 @@
   </div>
 </section>
 
-<section id="alur">
+<section data-wm="cantik" id="alur">
   <div class="wrap">
     <div class="sec-head">
       <div>
