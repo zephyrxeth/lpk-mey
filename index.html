@@ -32,15 +32,16 @@
   /* header */
   header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .pinyon{font-family:'Pinyon Script',cursive;font-weight:400;font-size:1.45em;line-height:0;letter-spacing:0}
   .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.01em}
   .brand .mark{width:30px;height:30px;border-radius:9px;background:var(--blue);display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px;letter-spacing:.02em}
   .nav ul{display:flex;gap:28px;list-style:none}
   .nav ul a{font-size:14px;font-weight:500;color:#3A4557;transition:color .15s}
   .nav ul a:hover{color:var(--blue)}
-  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--grad);color:#fff;font-weight:600;font-size:14px;padding:12px 22px;border-radius:999px;border:0;box-shadow:0 6px 18px -8px rgba(31,82,214,.45);transition:transform .15s ease, box-shadow .15s, filter .15s}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--grad);color:#fff;font-weight:600;font-size:14px;padding:12px 22px;border-radius:999px;border:0;box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -10px 20px rgba(255,255,255,.16),0 6px 18px -8px rgba(31,82,214,.45);transition:transform .15s ease, box-shadow .15s, filter .15s}
   .btn:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 10px 24px -8px rgba(31,82,214,.55)}
-  .btn.ghost{background:transparent;color:var(--navy);border:1px solid var(--line);box-shadow:none}
-  .btn.ghost:hover{border-color:var(--blue);color:var(--blue);background:var(--ice-2);box-shadow:none}
+  .btn.ghost{background:rgba(255,255,255,.42);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);color:#16337A;border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -10px 18px rgba(255,255,255,.28)}
+  .btn.ghost:hover{border-color:#9FC0FF;color:#1F52D6;background:rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -10px 18px rgba(255,255,255,.35)}
   @media(max-width:820px){.nav ul{display:none}}
 
   /* hero */
@@ -52,19 +53,19 @@
   .hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:multiply;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
   .hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;padding-block:104px 112px;align-items:center}
-  .badge{display:inline-flex;align-items:center;gap:8px;background:var(--ice);color:var(--navy);border:1px solid #C9DAFF;border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:600}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#1B3C8F;border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.85);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:600}
   .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px rgba(31,82,214,.16)}
-  h1{font-size:clamp(36px,5.2vw,58px);font-weight:700;margin:56px 0 18px;letter-spacing:-.025em}
+  h1{font-size:clamp(36px,5.2vw,58px);font-weight:700;margin:22px 0 18px;letter-spacing:-.025em}
   h1 .serif{font-style:italic;color:var(--blue);font-size:1.02em;letter-spacing:-.01em}
   .hero .actions{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
   .hero .note{margin-top:22px;font-size:13px;color:var(--muted)}
-  .panel{background:linear-gradient(155deg,var(--navy) 0%,#16337A 55%,var(--blue) 100%);border-radius:24px;padding:26px;color:#fff;position:relative;overflow:hidden;isolation:isolate}
+  .panel{background:rgba(255,255,255,.42);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -12px 24px rgba(255,255,255,.25),0 24px 60px -30px rgba(15,36,87,.35);border-radius:24px;padding:26px;color:#10254F;position:relative;overflow:hidden;isolation:isolate}
   .panel::after{content:"";position:absolute;inset:auto -30% -55% auto;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 62%);z-index:-1}
   .panel h3{font-size:24px;margin:8px 0 18px;font-weight:700;letter-spacing:-.01em}
   .plist{display:grid;gap:10px}
-  .prow{display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px 14px;font-size:13.5px}
+  .prow{display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);border-radius:12px;padding:12px 14px;font-size:13.5px}
   .prow span:last-child{color:#F1F6FF;font-size:12px;white-space:nowrap}
-  .panel .foot{margin-top:18px;font-size:12.5px;color:#C9DAFF}
+  .panel .foot{margin-top:18px;font-size:12.5px;color:#42558C}
   @media(max-width:900px){.hero .grid{grid-template-columns:1fr;gap:36px;padding-block:56px 64px}}
 
   /* proof strip */
@@ -146,7 +147,7 @@
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#"><span class="mark">MEY</span> LPK MEY</a>
+    <a class="brand" href="#"><span class="mark">MEY</span> LPK <span class="pinyon">MEY</span></a>
     <ul>
       <li><a href="#program">Program</a></li>
       <li><a href="#tentang">Tentang</a></li>
@@ -161,7 +162,7 @@
   <div class="wrap grid">
     <div>
       <span class="badge"><span class="dot"></span>Angkatan baru dibuka · [TANGGAL MULAI]</span>
-      <h1><span class="script" aria-hidden="true">mey</span>Pelatihan tata kecantikan<br>yang bikin kamu <span class="serif">siap kerja.</span></h1>
+      <h1>Pelatihan tata kecantikan<br>yang bikin kamu <span class="serif">siap kerja.</span></h1>
       <p class="lead">Tingkatkan keterampilan, raih sertifikat pelatihan, dan wujudkan karier maupun usaha di bidang kecantikan bersama LPK MEY, Soreang, Kabupaten Bandung.</p>
       <div class="actions">
         <a class="btn" href="#program">Lihat program</a>
