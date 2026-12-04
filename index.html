@@ -200,7 +200,7 @@
       <p class="note">Instruktur tetap · Didampingi asesor kompetensi · Lanjut uji kompetensi bersama LSP mitra</p>
     </div>
     <aside class="panel" aria-label="Ringkasan program">
-      <h2 style="font-size:21px;font-weight:600;letter-spacing:-.015em;margin:0 0 18px">Empat program, pilih jalur yang paling kamu suka.</h2>
+      <h2 data-speed="0.07" style="font-size:21px;font-weight:600;letter-spacing:-.015em;margin:0 0 18px">Empat program, pilih jalur yang paling kamu suka.</h2>
       <div class="plist">
         <div class="prow" data-speed="0.04"><span>Makeup Artist</span><span>01</span></div>
         <div class="prow" data-speed="-0.04"><span>Hair Do &amp; Styling</span><span>02</span></div>
@@ -231,7 +231,7 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <h2 style="margin-top:10px">Empat program,<br>empat jalur karier.</h2>
+        <h2 data-speed="0.07" style="margin-top:10px">Empat program,<br>empat jalur karier.</h2>
       </div>
       <p>Setiap program dimulai dari dasar, cocok buat pemula yang belum pernah pegang kuas, sampai yang mau menajamkan skill.</p>
     </div>
@@ -267,7 +267,7 @@
 <section class="about" data-wm="grace" id="tentang">
   <div class="wrap grid">
     <div>
-      <h2 style="margin-top:10px">Lembaga pelatihan<br>kecantikan.</h2>
+      <h2 data-speed="0.07" style="margin-top:10px">Lembaga pelatihan<br>kecantikan.</h2>
       <div class="quote">
         <p>“Kami melatih rata-rata 50–75 lulusan setiap tahun.”</p>
         <span>Delis Lela Haryati, S.Pd.I, M.Pd — pimpinan LPK MEY</span>
@@ -295,7 +295,7 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <h2 style="margin-top:10px">Dari hari pertama,<br>sampai siap kerja.</h2>
+        <h2 data-speed="0.07" style="margin-top:10px">Dari hari pertama,<br>sampai siap kerja.</h2>
       </div>
       <p>Enam tahap yang dijalani setiap peserta, dari orientasi sampai sertifikat.</p>
     </div>
@@ -314,7 +314,7 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <h2 style="margin-top:10px">Pertanyaan yang<br>sering muncul.</h2>
+        <h2 data-speed="0.07" style="margin-top:10px">Pertanyaan yang<br>sering muncul.</h2>
       </div>
     </div>
     <details open>
@@ -451,7 +451,7 @@
       const hero = document.querySelector('.hero .grid');
       if (hero && hero.dataset.fade) {
         const hr = hero.getBoundingClientRect();
-        const prog = Math.min(1, Math.max(0, (vh - hr.top) / (vh * 1.1)));
+        const prog = Math.min(1, Math.max(0, -hr.top / (hr.height * .9)));
         hero.style.opacity = (1 - prog * .85).toFixed(3);
       }
     }
