@@ -38,9 +38,14 @@
   .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  .curtain{position:fixed;inset:0;z-index:999;pointer-events:none;background:#F1F6FF;transform:translateY(0);animation:curtain .75s .08s cubic-bezier(.76,0,.24,1) forwards}
+  @keyframes curtain{to{transform:translateY(-101%)}}
+  @media (prefers-reduced-motion: reduce){.curtain{display:none}}
 </style>
 </head>
 <body>
+<div class="curtain" aria-hidden="true"></div>
 <header>
   <div class="wrap nav" style="max-width:1140px">
     <a class="brand" href="/"><span class="mark">MEY</span> LPK <span class="pinyon">Mey</span></a>
