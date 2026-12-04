@@ -7,7 +7,7 @@
 <meta name="description" content="Formulir pendaftaran kelas LPK MEY — lembaga pelatihan tata kecantikan di Soreang, Kabupaten Bandung.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
   :root{--blue:#1F52D6;--navy:#0F2457;--ice:#E6EEFF;--ice-2:#F1F6FF;--ink:#0B1220;--muted:#5A6478;--line:#E3E9F6;--hairline:#E3E9F6;--grad:linear-gradient(120deg,#1F52D6,#2F6BEA 55%,#7FA6F5)}
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -17,8 +17,11 @@
   .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
   .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--ink);text-decoration:none}
   .brand .mark{width:30px;height:30px;border-radius:9px;background:var(--blue);display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px}
-  main{background:linear-gradient(160deg,var(--navy),#16337A 60%,#1F52D6 120%);color:#fff;padding:72px 0 88px;min-height:calc(100vh - 68px)}
-  h1{font-weight:600;font-size:clamp(32px,4.6vw,44px);line-height:1.07;letter-spacing:-.028em}
+  main{position:relative;color:#fff;padding:72px 0 88px;min-height:calc(100vh - 68px);background:linear-gradient(160deg,var(--navy) 0%,#1B3C8F 55%,#2F6BEA 100%)}
+  main::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.08;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+  h1{position:relative;font-weight:700;font-size:clamp(32px,4.6vw,44px);line-height:1.07;letter-spacing:-.028em;margin-top:8px}
+  .script{font-family:'Pinyon Script',cursive;font-weight:400;color:#BBD0FF;position:absolute;left:-4px;top:-0.6em;font-size:1.55em;line-height:1;transform:rotate(-5deg);pointer-events:none}
   .lead{color:#DCE9FF;margin-top:14px;font-size:16px;max-width:520px}
   form{background:#fff;color:var(--ink);border-radius:20px;padding:30px;margin-top:36px;box-shadow:0 24px 60px -30px rgba(0,0,0,.5)}
   .field{margin-bottom:16px}
@@ -41,7 +44,7 @@
 </header>
 <main>
   <div class="wrap">
-    <h1>Sampai ketemu di kelas.</h1>
+    <h1><span class="script" aria-hidden="true">sampai</span>Sampai ketemu di kelas.</h1>
     <p class="lead">Isi formulir, tim kami hubungi lewat WhatsApp untuk konsultasi gratis.</p>
     <form id="form-daftar" novalidate>
       <div class="field">
