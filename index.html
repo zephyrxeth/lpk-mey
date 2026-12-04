@@ -188,7 +188,7 @@
 </header>
 
 <section class="hero">
-  <div class="wrap grid">
+  <div class="wrap grid" data-speed="-0.14" data-fade="1">
     <div>
       <span class="badge"><span class="dot"></span>Angkatan baru dibuka · [TANGGAL MULAI]</span>
       <h1>Pelatihan tata kecantikan<br>yang bikin kamu <span class="serif">siap kerja.</span></h1>
@@ -202,10 +202,10 @@
     <aside class="panel" aria-label="Ringkasan program">
       <h2 style="font-size:21px;font-weight:600;letter-spacing:-.015em;margin:0 0 18px">Empat program, pilih jalur yang paling kamu suka.</h2>
       <div class="plist">
-        <div class="prow"><span>Makeup Artist</span><span>01</span></div>
-        <div class="prow"><span>Hair Do &amp; Styling</span><span>02</span></div>
-        <div class="prow"><span>Perawatan Kulit &amp; Facial</span><span>03</span></div>
-        <div class="prow"><span>Nail Art</span><span>04</span></div>
+        <div class="prow" data-speed="0.04"><span>Makeup Artist</span><span>01</span></div>
+        <div class="prow" data-speed="-0.04"><span>Hair Do &amp; Styling</span><span>02</span></div>
+        <div class="prow" data-speed="0.04"><span>Perawatan Kulit &amp; Facial</span><span>03</span></div>
+        <div class="prow" data-speed="-0.04"><span>Nail Art</span><span>04</span></div>
       </div>
       <p class="foot">Kejuruan tata kecantikan: tata rias, rambut, dan kulit.</p>
     </aside>
@@ -227,6 +227,7 @@
   </div>
 
 <section data-wm="Mey" id="program">
+
   <div class="wrap">
     <div class="sec-head">
       <div>
@@ -428,6 +429,35 @@
     const lenis = new Lenis({ lerp: .16, wheelMultiplier: 1, smoothWheel: true });
     (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(0);
   }
+</script>
+<script>
+  // scroll-linked depth ala soundrenaline: tiap layer beda kecepatan
+  (function(){
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const items = [];
+    document.querySelectorAll('[data-speed]').forEach(el => items.push({ el, sp: parseFloat(el.dataset.speed) }));
+    if (!items.length) return;
+    let ticking = null;
+    function tick(){
+      ticking = null;
+      const sy = scrollY, vh = innerHeight;
+      items.forEach(it => {
+        const r = it.el.getBoundingClientRect();
+        const center = r.top + sy + r.height / 2;
+        const delta = (sy + vh / 2 - center) * it.sp;
+        it.el.style.transform = 'translate3d(0,' + delta.toFixed(1) + 'px,0)';
+      });
+      // hero fade saat keluar viewport
+      const hero = document.querySelector('.hero .grid');
+      if (hero && hero.dataset.fade) {
+        const hr = hero.getBoundingClientRect();
+        const prog = Math.min(1, Math.max(0, (vh - hr.top) / (vh * 1.1)));
+        hero.style.opacity = (1 - prog * .85).toFixed(3);
+      }
+    }
+    addEventListener('scroll', () => { if (!ticking) ticking = requestAnimationFrame(tick); }, { passive: true });
+    tick();
+  })();
 </script>
 </body>
 </html>
