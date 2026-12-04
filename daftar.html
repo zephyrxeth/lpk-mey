@@ -42,7 +42,20 @@
   .curtain{position:fixed;inset:0;z-index:999;pointer-events:none;background:#F1F6FF;transform:translateY(0);animation:curtain .75s .08s cubic-bezier(.76,0,.24,1) forwards}
   @keyframes curtain{to{transform:translateY(-101%)}}
   @media (prefers-reduced-motion: reduce){.curtain{display:none}}
-</style>
+
+  /* === mobile ergonomics (ref: vercel-labs/web-interface-guidelines, mobile-ux.md) === */
+  html{-webkit-tap-highlight-color:transparent}
+  a,button,input,select{touch-action:manipulation}
+  input,select,textarea{font-size:16px !important} /* cegah auto-zoom iOS */
+  @media(max-width:640px){
+    .btn{padding:13px 22px;min-height:46px}
+    .brand{min-height:44px}
+    .fcol a{padding:11px 0}
+    .fcol.social a{width:44px;height:44px}
+    .ticker-track{gap:34px}
+    header .wrap,.fbase{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+    .fbase{padding-bottom:max(16px,env(safe-area-inset-bottom))}
+  }</style>
 </head>
 <body>
 <div class="curtain" aria-hidden="true"></div>

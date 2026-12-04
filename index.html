@@ -169,7 +169,20 @@
   /* slide-in entry: hero + ticker (batas), bawahnya reveal pop-up */
   body[data-slide] .hero .grid > *, body[data-slide] .ticker{opacity:0;transition:opacity .75s ease, transform 1s cubic-bezier(.22,1,.36,1)}
   body[data-slide].ready .hero .grid > *, body[data-slide].ready .ticker{opacity:1;transform:none}
-</style>
+
+  /* === mobile ergonomics (ref: vercel-labs/web-interface-guidelines, mobile-ux.md) === */
+  html{-webkit-tap-highlight-color:transparent}
+  a,button,input,select{touch-action:manipulation}
+  input,select,textarea{font-size:16px !important} /* cegah auto-zoom iOS */
+  @media(max-width:640px){
+    .btn{padding:13px 22px;min-height:46px}
+    .brand{min-height:44px}
+    .fcol a{padding:11px 0}
+    .fcol.social a{width:44px;height:44px}
+    .ticker-track{gap:34px}
+    header .wrap,.fbase{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+    .fbase{padding-bottom:max(16px,env(safe-area-inset-bottom))}
+  }</style>
 </head>
 <body data-slide="ltr">
 <div class="curtain" aria-hidden="true"></div>
