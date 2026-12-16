@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>LPK MEY — Pelatihan Tata Kecantikan, Soreang Bandung</title>
 <meta name="description" content="Lembaga pelatihan kerja tata kecantikan di Soreang, Kabupaten Bandung. Program Tata Rias Pengantin, Tata Kecantikan Rambut/Salon, Tata Kecantikan Kulit, dan Spa — dengan instruktur tetap dan asesor kompetensi.">
-<meta name="theme-color" content="#FAF6F0">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://lpkmey.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
@@ -15,43 +15,38 @@
 <meta property="og:url" content="https://lpkmey.vercel.app/">
 <meta property="og:image" content="https://images.unsplash.com/photo-1774660810791-ffabcc531009?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=70">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314213D'/%3E%3Cpath d='M16 46V22c0-8 6-12 16-12s16 4 16 12v24' fill='none' stroke='%23E9DCC3' stroke-width='3'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='24' fill='%23FAF6F0'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F52D6'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='22' fill='%23FFFFFF'%3ELPK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&amp;family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;family=Pinyon+Script&amp;display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
-   Atelier Soreang — design system MEY (dipakai index.html + daftar.html)
-   Ganti aksen lembaga cukup di blok "AKSEN" di bawah (LPK = rosewood).
+   LPK MEY — identitas warna + font web asli (dipakai index.html + daftar.html)
+   Layout, komponen, dan motion mengikuti revamp.
    ========================================================================== */
 :root{
-  /* kanvas & tinta */
-  --ivory:#FAF6F0; --ivory-2:#F3ECE2; --paper:#FFFDF9;
-  --ink:#14213D; --ink-2:#2B3654; --muted:#4F566B;
-  --line:rgba(20,33,61,.14); --line-soft:rgba(20,33,61,.08);
+  /* token web asli */
+  --blue:#1F52D6; --blue-soft:#2F6BEA; --navy:#0F2457; --ice:#E6EEFF; --ice-2:#F1F6FF;
+  --grad:linear-gradient(120deg,#1F52D6,#2F6BEA 55%,#7FA6F5);
+  --ink:#1d1d1f; --muted:#7a7a7a; --line:#E0E0E5; --hairline:#E8E8ED; --white:#FFFFFF;
 
-  /* AKSEN — satu-satunya blok yang perlu diganti untuk LKP */
-  --accent:#8A3A4A; --accent-strong:#6E2B3A; --accent-soft:#F1DEDD; --accent-glow:rgba(170,84,100,.22);
-  --gold:#B08D57; --gold-soft:#E9DCC3;
+  /* turunan yang juga dipakai CSS web asli */
+  --ink-2:#424245;   /* teks sekunder (warna .lead asli) — lolos AA di putih & ice */
+  --sky:#BBD0FF;     /* aksen di atas navy */
+  --glow:rgba(31,82,214,.16);
 
-  --font-display:'Fraunces',Georgia,'Times New Roman',serif;
-  --font-body:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-display:'Bricolage Grotesque',system-ui,sans-serif;
+  --font-body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-script:'Pinyon Script',cursive;
 
-  --r-sm:14px; --r:20px; --r-lg:28px; --r-pill:999px;
-  --shadow-1:0 1px 2px rgba(20,33,61,.04),0 8px 24px -12px rgba(20,33,61,.10);
-  --shadow-2:0 2px 4px rgba(20,33,61,.04),0 28px 60px -28px rgba(20,33,61,.22);
+  --r-sm:12px; --r:16px; --r-lg:22px; --r-pill:999px;
+  --shadow-1:0 1px 2px rgba(15,36,87,.04),0 8px 24px -12px rgba(15,36,87,.12);
+  --shadow-2:0 2px 4px rgba(15,36,87,.04),0 28px 60px -28px rgba(15,36,87,.26);
   --ease:cubic-bezier(.22,1,.36,1);
   --pad:clamp(20px,5vw,40px);
   --sec:clamp(72px,11vw,148px);
   --nav-h:68px;
-}
-@supports (color:oklch(50% .1 10)){
-  :root{
-    --ivory:oklch(97.4% .011 78); --ink:oklch(25.5% .058 265);
-    --accent:oklch(43.5% .105 10); --accent-strong:oklch(36% .095 10);
-    --accent-soft:oklch(91.5% .028 15); --gold:oklch(66.5% .075 78);
-  }
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -60,35 +55,39 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px);-webkit
 html.lenis,html.lenis body{height:auto}
 html.lenis{scroll-behavior:auto}
 .lenis.lenis-stopped{overflow:hidden}
-body{font-family:var(--font-body);color:var(--ink);background:var(--ivory);line-height:1.65;font-size:16px;
+body{font-family:var(--font-body);color:var(--ink);background:var(--white);line-height:1.65;font-size:16px;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a,button,input,select{touch-action:manipulation}
 ul,ol{list-style:none}
-::selection{background:var(--accent);color:#fff}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
-.on-dark :focus-visible{outline-color:var(--gold-soft)}
+::selection{background:var(--blue);color:#fff}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.on-dark :focus-visible{outline-color:var(--sky)}
 
 .wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:var(--pad)}
-.skip{position:absolute;left:16px;top:-80px;z-index:200;background:var(--ink);color:#fff;padding:12px 18px;border-radius:var(--r-pill);font-weight:600;transition:top .2s}
+.skip{position:absolute;left:16px;top:-80px;z-index:200;background:var(--navy);color:#fff;padding:12px 18px;border-radius:var(--r-pill);font-weight:600;transition:top .2s}
 .skip:focus{top:12px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---------- tipografi ---------- */
-.display,h1,h2{font-family:var(--font-display);font-weight:400;letter-spacing:-.022em;line-height:1.04;font-optical-sizing:auto}
-h1{font-size:clamp(42px,7.4vw,96px)}
-h2{font-size:clamp(34px,5.2vw,64px)}
+.display,h1,h2{font-family:var(--font-display);font-weight:600;letter-spacing:-.028em;line-height:1.07;font-optical-sizing:auto}
+h1{font-size:clamp(38px,5.8vw,74px)}
+h2{font-size:clamp(32px,4.6vw,56px)}
 h1,h2,h3,p,li,span,b,a{overflow-wrap:break-word}
-h3{font-family:var(--font-display);font-weight:500;letter-spacing:-.012em;line-height:1.2;font-size:clamp(22px,2.4vw,28px)}
-em,.it{font-style:italic;color:var(--accent);font-weight:400}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-strong);line-height:1.5}
+h3{font-family:var(--font-display);font-weight:600;letter-spacing:-.02em;line-height:1.2;font-size:clamp(21px,2.3vw,27px)}
+/* kata aksen: Pinyon Script (diperbesar supaya tetap terbaca) */
+em,.it,.script{font-family:var(--font-script);font-style:normal;font-weight:400;color:var(--blue);font-size:1.3em;line-height:.8;letter-spacing:0}
+.pinyon{font-family:var(--font-script);font-weight:400;font-size:1.45em;line-height:0;letter-spacing:0}
+.hl{color:var(--blue);font-weight:inherit}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);line-height:1.5}
 .eyebrow::before{content:"";width:28px;height:1px;background:currentColor;flex:none}
 .eyebrow.plain::before{content:none}
 .lead{font-size:clamp(16px,1.5vw,18.5px);color:var(--ink-2);max-width:56ch}
-.muted{color:var(--muted)}
-.line{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.muted{color:var(--ink-2)}
+[data-lines]{display:flex;flex-direction:column}
+.line{display:block;overflow:hidden;padding:.22em .14em .3em;margin:-.22em -.14em -.3em}
 .line-in{display:block;will-change:transform}
 
 /* ---------- tombol ---------- */
@@ -97,50 +96,51 @@ em,.it{font-style:italic;color:var(--accent);font-weight:400}
   transition:transform .35s var(--ease),box-shadow .35s var(--ease),background-color .25s,color .25s,border-color .25s}
 .btn svg{flex:none;transition:transform .35s var(--ease)}
 .btn:hover svg{transform:translateX(3px)}
-.btn-primary{background:var(--ink);color:#fff;box-shadow:0 10px 26px -14px rgba(20,33,61,.7)}
+.btn-primary{background:var(--grad) 0 0/200% 100%;color:#fff;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 10px 24px -12px rgba(31,82,214,.6)}
 .btn-primary::after{content:"";position:absolute;inset:0;z-index:-1;transform:translateX(-120%) skewX(-18deg);
   background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.28) 50%,transparent 80%);transition:transform .9s var(--ease)}
-.btn-primary:hover{background:var(--accent-strong);box-shadow:0 16px 34px -16px rgba(110,43,58,.75)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 16px 32px -14px rgba(31,82,214,.7)}
 .btn-primary:hover::after{transform:translateX(120%) skewX(-18deg)}
-.btn-ghost{border:1px solid var(--line);background:rgba(255,253,249,.6);color:var(--ink)}
-.btn-ghost:hover{border-color:var(--ink);background:var(--paper)}
-.btn-light{background:var(--ivory);color:var(--ink)}
-.btn-light:hover{background:#fff}
+.btn-ghost{border:1px solid var(--line);background:rgba(255,255,255,.7);color:var(--navy)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue);background:var(--white)}
+.btn-light{background:var(--white);color:var(--navy)}
+.btn-light:hover{background:var(--ice)}
 .btn-line{border:1px solid rgba(255,255,255,.34);color:#fff}
 .btn-line:hover{border-color:#fff;background:rgba(255,255,255,.08)}
 .btn-sm{min-height:44px;padding:10px 20px;font-size:14px}
-.link-arrow{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:15px;color:var(--accent-strong);
+.link-arrow{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:15px;color:var(--blue);
   border-bottom:1px solid transparent;transition:gap .3s var(--ease)}
 .link-arrow:hover{gap:13px}
 .link-arrow span{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease);padding-bottom:2px}
 .link-arrow:hover span{background-size:100% 1px}
 
 .badge{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:9px 16px;border-radius:var(--r-pill);border:1px solid var(--line);
-  background:rgba(255,253,249,.6);font-size:13.5px;font-weight:600;color:var(--ink-2)}
-.badge i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);flex:none}
-.glass{background:rgba(255,253,249,.66);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);
+  background:rgba(255,255,255,.6);font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px var(--ice);flex:none}
+.glass{background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);
   border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),var(--shadow-2)}
 
 /* ---------- media (foto stok + fallback gradien) ---------- */
 .media{position:relative;overflow:hidden;background:
-  radial-gradient(120% 90% at 20% 10%,var(--accent-soft),transparent 60%),
-  linear-gradient(150deg,var(--gold-soft),var(--ivory-2) 55%,var(--accent-soft))}
+  radial-gradient(120% 90% at 20% 10%,var(--ice),transparent 60%),
+  linear-gradient(150deg,var(--ice),var(--ice-2) 55%,var(--sky))}
 .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .media img.failed{display:none}
 .media.zoom img{transition:transform 1.4s var(--ease)}
 
 /* ---------- header / nav ---------- */
 .progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:120;background:transparent;pointer-events:none}
-.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));transform:scaleX(0);transform-origin:0 50%}
-.site-header{position:sticky;top:0;z-index:100;background:rgba(250,246,240,.72);
-  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border-bottom:1px solid var(--line-soft)}
+.progress i{display:block;height:100%;background:var(--grad);transform:scaleX(0);transform-origin:0 50%}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.72);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border-bottom:1px solid var(--hairline)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:var(--nav-h)}
-.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-family:var(--font-display);font-size:22px;font-weight:500;letter-spacing:.01em}
-.brand b{font-weight:500;font-style:italic;color:var(--accent)}
-.brand-mark{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-family:var(--font-body);font-size:18px;font-weight:800;letter-spacing:-.01em}
+.brand .pinyon{color:var(--blue)}
+.brand-mark{width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px var(--ice)}
 .nav-links{display:flex;gap:4px}
 .nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:var(--r-pill);font-size:14.5px;font-weight:500;color:var(--ink-2);transition:background-color .2s,color .2s}
-.nav-links a:hover{background:rgba(20,33,61,.06);color:var(--ink)}
+.nav-links a:hover{background:rgba(15,36,87,.06);color:var(--ink)}
 .nav-actions{display:flex;align-items:center;gap:8px}
 .menu-btn{display:none;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r-pill);font-weight:600;font-size:14px}
 .menu-btn i{position:relative;width:16px;height:10px;display:block}
@@ -151,79 +151,83 @@ em,.it{font-style:italic;color:var(--accent);font-weight:400}
 
 /* lembar menu mobile (muncul dari bawah, dekat jempol) */
 .sheet{position:fixed;inset:0;z-index:110;visibility:hidden;pointer-events:none}
-.sheet-bg{position:absolute;inset:0;background:rgba(20,33,61,.34);opacity:0;transition:opacity .35s}
-.sheet-panel{position:absolute;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));background:var(--paper);border:1px solid var(--line-soft);
+.sheet-bg{position:absolute;inset:0;background:rgba(15,36,87,.34);opacity:0;transition:opacity .35s}
+.sheet-panel{position:absolute;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));background:var(--white);border:1px solid var(--hairline);
   border-radius:var(--r-lg);padding:10px;box-shadow:var(--shadow-2);transform:translateY(24px);opacity:0;transition:transform .45s var(--ease),opacity .3s}
 .sheet.open{visibility:visible;pointer-events:auto}
 .sheet.open .sheet-bg{opacity:1}
 .sheet.open .sheet-panel{transform:none;opacity:1}
 .sheet a{display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 18px;border-radius:var(--r-sm);font-family:var(--font-display);font-size:22px}
-.sheet a:active,.sheet a:hover{background:var(--ivory-2)}
-.sheet a small{font-family:var(--font-body);font-size:12px;letter-spacing:.14em;color:var(--muted)}
+.sheet a:active,.sheet a:hover{background:var(--ice-2)}
+.sheet a small{font-family:var(--font-body);font-size:12px;letter-spacing:.14em;color:var(--ink-2)}
 
 .cta-bar{display:none}
 
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;isolation:isolate;
   background:
-    radial-gradient(60% 70% at 88% 8%,var(--accent-soft) 0%,transparent 62%),
-    radial-gradient(50% 60% at 4% 96%,var(--gold-soft) 0%,transparent 60%),
-    var(--ivory)}
+    radial-gradient(55% 60% at 20% 12%,#DCE8FF 0%,transparent 60%),
+    radial-gradient(50% 55% at 85% 28%,#C9DBFF 0%,transparent 62%),
+    radial-gradient(60% 55% at 50% 100%,#B9D0FF 0%,transparent 65%),
+    var(--white)}
 .hero::before{content:"";position:absolute;z-index:-1;width:720px;height:720px;left:var(--gx,72%);top:var(--gy,30%);
-  transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--accent-glow),transparent 62%);pointer-events:none;opacity:.9}
+  transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 62%);pointer-events:none;opacity:.9}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,72px);align-items:center;
   padding-block:clamp(48px,7vw,96px) clamp(64px,8vw,112px)}
-.hero h1{margin:26px 0 24px}
+.hero .badge{margin-top:0}
+.hero h1{margin:24px 0 22px}
+.hero-note{margin-top:22px;font-size:14px;font-weight:500;color:var(--ink-2);max-width:56ch}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .hero-visual{position:relative;justify-self:end;width:min(100%,460px)}
 .arch{aspect-ratio:4/5;border-radius:999px 999px var(--r-lg) var(--r-lg);box-shadow:var(--shadow-2)}
 .arch img{height:116%;top:-8%}
-.arch-ring{position:absolute;inset:-14px;border:1px solid var(--gold);border-radius:999px 999px 40px 40px;opacity:.55;pointer-events:none}
-.hero-card{position:absolute;left:-36px;bottom:36px;border-radius:var(--r);padding:20px 22px;display:grid;grid-template-columns:auto auto;gap:22px;align-items:center}
-.hero-card div+div{padding-left:22px;border-left:1px solid var(--line)}
-.hero-card b{display:block;font-family:var(--font-display);font-weight:400;font-size:30px;line-height:1.05;letter-spacing:-.02em;white-space:nowrap}
-.hero-card span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--muted)}
-.stock-note{margin-top:14px;font-size:12px;color:var(--muted);text-align:right}
+.arch-ring{position:absolute;inset:-14px;border:1px solid var(--blue-soft);border-radius:999px 999px 40px 40px;opacity:.55;pointer-events:none}
+.hero-card{position:absolute;left:-44px;bottom:28px;width:min(310px,84%);border-radius:var(--r);padding:20px 20px 18px;background:rgba(255,255,255,.86)}
+.hero-card h2{font-family:var(--font-body);font-size:17px;font-weight:600;letter-spacing:-.015em;line-height:1.3;color:var(--navy);margin-bottom:10px}
+.plist li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink)}
+.plist li span:last-child{font-size:12px;color:var(--blue);font-variant-numeric:tabular-nums}
+.hero-card-foot{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.stock-note{margin-top:14px;font-size:12px;color:var(--ink-2);text-align:right}
 
 /* ---------- marquee ---------- */
-.marquee{overflow:hidden;border-block:1px solid var(--line);padding:22px 0;background:var(--paper)}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:22px 0;background:var(--white)}
 .marquee-track{display:flex;width:max-content;animation:marquee 46s linear infinite}
 .marquee:hover .marquee-track{animation-play-state:paused}
 .marquee-group{display:flex;align-items:center;flex:none}
-.marquee-group span{font-family:var(--font-display);font-size:clamp(22px,3vw,34px);letter-spacing:-.01em;white-space:nowrap;padding-inline:clamp(18px,2.6vw,34px)}
-.marquee-group span:nth-child(4n+3){font-style:italic;color:var(--accent)}
-.marquee-group i{width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}
+.marquee-group span{font-family:var(--font-display);font-weight:600;font-size:clamp(20px,2.6vw,30px);letter-spacing:-.02em;white-space:nowrap;padding-inline:clamp(16px,2.2vw,28px)}
+.marquee-group .scr{font-family:var(--font-script);font-weight:400;font-size:clamp(32px,4vw,46px);line-height:1;letter-spacing:0;color:var(--blue)}
 @keyframes marquee{to{transform:translateX(-50%)}}
 
 /* ---------- statistik ---------- */
-.stats{background:var(--ivory)}
+.stats{background:var(--white)}
 .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
 .stat{padding:clamp(28px,4vw,48px) clamp(16px,2.4vw,32px);border-left:1px solid var(--line)}
 .stat:first-child{border-left:0;padding-left:0}
-.stat b{display:block;font-family:var(--font-display);font-weight:400;font-size:clamp(34px,4.6vw,60px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums lining-nums}
+.stat b{display:block;font-family:var(--font-display);font-weight:600;font-size:clamp(34px,4.6vw,60px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums lining-nums}
 .stat b.word{font-size:clamp(21px,3vw,38px);line-height:1.1;letter-spacing:-.02em}
-.stat span{display:block;margin-top:12px;font-size:14px;color:var(--muted);max-width:26ch}
+.stat span{display:block;margin-top:12px;font-size:14px;color:var(--ink-2);max-width:26ch}
 
 /* ---------- kerangka seksi ---------- */
 .section{padding-block:var(--sec);position:relative}
 .sec-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px 48px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
 .sec-head h2{margin-top:18px}
-.sec-head p{color:var(--muted);max-width:44ch;justify-self:end}
+.sec-head p{color:var(--ink-2);max-width:44ch;justify-self:end}
 
 /* ---------- program ---------- */
 .programs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.2vw,28px)}
-.card{position:relative;border-radius:var(--r-lg);background:var(--paper);border:1px solid var(--line-soft);box-shadow:var(--shadow-1);overflow:hidden;isolation:isolate;
+.card{position:relative;border-radius:var(--r-lg);background:var(--white);border:1px solid var(--hairline);box-shadow:var(--shadow-1);overflow:hidden;isolation:isolate;
   transition:box-shadow .5s var(--ease),transform .5s var(--ease),border-color .3s}
 .spot::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .4s;
-  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),var(--accent-glow),transparent 60%)}
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),var(--glow),transparent 60%)}
 .program .media{aspect-ratio:16/10}
 .program-body{position:relative;z-index:3;padding:clamp(22px,2.6vw,34px)}
 .program-top{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
-.program-num{font-family:var(--font-display);font-style:italic;font-size:20px;color:var(--accent)}
-.program p{margin-top:12px;color:var(--muted)}
+.program-num{font-family:var(--font-display);font-weight:600;font-size:18px;color:var(--blue);font-variant-numeric:tabular-nums}
+.program-script{display:block;font-family:var(--font-script);font-size:38px;line-height:1;color:var(--blue);margin:-4px 0 6px}
+.program p{margin-top:12px;color:var(--ink-2)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.chip{display:inline-flex;align-items:center;padding:7px 13px;border-radius:var(--r-pill);border:1px solid var(--line);font-size:13px;font-weight:500;color:var(--ink-2);background:rgba(250,246,240,.7)}
-.program-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line-soft)}
+.chip{display:inline-flex;align-items:center;padding:7px 13px;border-radius:var(--r-pill);border:1px solid var(--line);font-size:13px;font-weight:500;color:var(--ink-2);background:var(--white)}
+.program-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-top:22px;padding-top:18px;border-top:1px solid var(--hairline)}
 .dur{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
 @media (hover:hover) and (pointer:fine){
   .card.spot:hover{box-shadow:var(--shadow-2);transform:translateY(-4px);border-color:var(--line)}
@@ -232,20 +236,20 @@ em,.it{font-style:italic;color:var(--accent);font-weight:400}
 }
 
 /* ---------- program finder ---------- */
-.finder{background:var(--ink);color:#fff;border-radius:var(--r-lg);padding:clamp(28px,5vw,72px);position:relative;overflow:hidden;isolation:isolate}
-.finder::before{content:"";position:absolute;z-index:-1;width:560px;height:560px;right:-160px;top:-220px;border-radius:50%;background:radial-gradient(circle,rgba(176,141,87,.32),transparent 65%)}
-.finder::after{content:"";position:absolute;z-index:-1;width:520px;height:520px;left:-200px;bottom:-280px;border-radius:50%;background:radial-gradient(circle,rgba(170,84,100,.4),transparent 65%)}
+.finder{background:linear-gradient(160deg,var(--navy) 0%,#14307A 60%,#1F52D6 115%);color:#fff;border-radius:var(--r-lg);padding:clamp(28px,5vw,72px);position:relative;overflow:hidden;isolation:isolate}
+.finder::before{content:"";position:absolute;z-index:-1;width:560px;height:560px;right:-160px;top:-220px;border-radius:50%;background:radial-gradient(circle,rgba(127,166,245,.32),transparent 65%)}
+.finder::after{content:"";position:absolute;z-index:-1;width:520px;height:520px;left:-200px;bottom:-280px;border-radius:50%;background:radial-gradient(circle,rgba(47,107,234,.4),transparent 65%)}
 .finder-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
-.finder .eyebrow{color:var(--gold-soft)}
+.finder .eyebrow{color:var(--sky)}
 .finder h2{margin:18px 0 16px}
-.finder h2 em,.finder em{color:#E8B9BF}
+.finder h2 em,.finder em{color:var(--sky)}
 .finder .lead{color:rgba(255,255,255,.78)}
 .finder-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:var(--r);padding:clamp(20px,3vw,34px);min-height:340px}
-.finder-meta{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft)}
+.finder-meta{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--sky)}
 .finder-dots{display:flex;gap:6px}
 .finder-dots i{width:26px;height:3px;border-radius:2px;background:rgba(255,255,255,.2);transition:background-color .3s}
-.finder-dots i.on{background:var(--gold)}
-.finder-q{font-family:var(--font-display);font-weight:400;font-size:clamp(24px,2.8vw,32px);line-height:1.2;margin:20px 0 20px;letter-spacing:-.015em}
+.finder-dots i.on{background:#7FA6F5}
+.finder-q{font-family:var(--font-display);font-weight:600;font-size:clamp(24px,2.8vw,32px);line-height:1.2;margin:20px 0 20px;letter-spacing:-.015em}
 .finder-opts{display:grid;gap:10px}
 .opt{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:54px;padding:12px 18px;text-align:left;border-radius:var(--r-sm);
   border:1px solid rgba(255,255,255,.22);color:#fff;font-weight:500;font-size:15.5px;transition:background-color .25s,border-color .25s,transform .35s var(--ease)}
@@ -253,10 +257,10 @@ em,.it{font-style:italic;color:var(--accent);font-weight:400}
 .opt:hover,.opt:focus-visible{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.6)}
 .opt:hover::after{transform:translateX(4px);opacity:1}
 .finder-step[hidden],.finder-result[hidden]{display:none}
-.finder-result h3{font-size:clamp(28px,3.4vw,40px);font-weight:400;margin:14px 0 14px;letter-spacing:-.02em}
+.finder-result h3{font-size:clamp(28px,3.4vw,40px);font-weight:600;margin:14px 0 14px;letter-spacing:-.02em}
 .finder-result ul{display:grid;gap:8px;margin:0 0 24px;color:rgba(255,255,255,.82);font-size:15px}
 .finder-result li{display:flex;gap:10px}
-.finder-result li::before{content:"";flex:none;width:6px;height:6px;margin-top:.62em;border-radius:50%;background:var(--gold)}
+.finder-result li::before{content:"";flex:none;width:6px;height:6px;margin-top:.62em;border-radius:50%;background:#7FA6F5}
 .finder-actions{display:flex;flex-wrap:wrap;gap:10px}
 .finder-back{margin-top:16px;min-height:44px;font-size:14px;font-weight:600;color:rgba(255,255,255,.75);text-decoration:underline;text-underline-offset:4px}
 .finder-back:hover{color:#fff}
@@ -266,61 +270,64 @@ em,.it{font-style:italic;color:var(--accent);font-weight:400}
 .tile{grid-column:span 2;padding:clamp(22px,2.6vw,34px);min-height:200px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
 .tile.w3{grid-column:span 3}
 .tile.w6{grid-column:span 6;min-height:0;flex-direction:row;align-items:center;flex-wrap:wrap}
-.tile-k{font-family:var(--font-display);font-style:italic;font-size:18px;color:var(--accent)}
+.tile-k{font-family:var(--font-display);font-weight:600;font-size:17px;color:var(--blue)}
 .tile h3{margin-bottom:8px}
-.tile p{color:var(--muted);font-size:15px}
-.tile.tint{background:var(--accent-soft);border-color:transparent}
+.tile p{color:var(--ink-2);font-size:15px}
+.tile.tint{background:var(--ice);border-color:transparent}
 .tile.tint p{color:var(--ink-2)}
-.tile.gold{background:linear-gradient(150deg,#F4EBDA,var(--gold-soft));border-color:transparent}
+.tile.gold{background:linear-gradient(150deg,var(--ice-2),var(--ice));border-color:transparent}
 .tile.gold p{color:var(--ink-2)}
-.tile.dark{background:var(--ink);color:#fff;border-color:transparent}
+.tile.dark{background:var(--navy);color:#fff;border-color:transparent}
 .tile.dark p{color:rgba(255,255,255,.78)}
-.tile.dark .tile-k{color:var(--gold-soft)}
+.tile.dark .tile-k{color:var(--sky)}
 .tile > *{position:relative;z-index:3}
 
 /* ---------- tentang ---------- */
-.about{background:var(--ivory-2);border-block:1px solid var(--line-soft)}
-.quote{font-family:var(--font-display);font-weight:300;font-size:clamp(38px,7vw,104px);line-height:1.04;letter-spacing:-.03em;margin:26px 0 0;max-width:15ch}
-.quote em{font-weight:300}
-.quote-by{margin-top:28px;font-size:14.5px;color:var(--muted);display:flex;align-items:center;gap:14px}
-.quote-by::before{content:"";width:44px;height:1px;background:var(--ink);flex:none}
+.about{background:var(--ice-2);border-block:1px solid var(--hairline)}
+.quote{font-family:var(--font-display);font-weight:600;font-size:clamp(34px,6vw,84px);line-height:1.07;letter-spacing:-.03em;margin:26px 0 0;max-width:16ch;color:var(--navy)}
+.quote em{font-weight:400}
+.quote-by{margin-top:28px;font-size:14.5px;color:var(--ink-2);display:flex;align-items:center;gap:14px}
+.quote-by::before{content:"";width:44px;height:1px;background:var(--navy);flex:none}
 .quote-by b{color:var(--ink);font-weight:600}
 .about-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,96px);margin-top:clamp(48px,7vw,96px);align-items:start}
 .about-media{aspect-ratio:4/5;border-radius:var(--r-lg);max-width:420px}
 .about-media img{height:118%;top:-9%}
 .about-body p{font-size:clamp(17px,1.6vw,20px);color:var(--ink-2);margin-bottom:20px;max-width:58ch}
-.about-body .eyebrow{margin-bottom:22px}
+.about-body h2{font-size:clamp(28px,3.4vw,42px);color:var(--navy);margin-bottom:22px}
+.about-body .chips{margin-top:6px}
+.addr{display:flex;gap:10px;align-items:flex-start;margin-top:22px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+.addr svg{flex:none;margin-top:4px;color:var(--blue)}
 
 /* ---------- perjalanan ---------- */
 .journey-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,96px);align-items:start}
 .journey-intro{position:sticky;top:calc(var(--nav-h) + 40px)}
 .journey-intro h2{margin:18px 0 18px}
-.journey-count{margin-top:34px;font-family:var(--font-display);font-size:clamp(64px,9vw,128px);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.journey-count small{font-size:.28em;letter-spacing:0;color:var(--muted);font-style:italic}
+.journey-count{margin-top:34px;font-family:var(--font-display);font-weight:600;color:var(--navy);font-size:clamp(64px,9vw,128px);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.journey-count small{font-size:.28em;letter-spacing:0;color:var(--ink-2);font-weight:500}
 .timeline{position:relative;padding-left:56px}
 .timeline-rail,.timeline-fill{position:absolute;left:15px;top:8px;bottom:8px;width:2px;border-radius:2px}
 .timeline-rail{background:var(--line)}
-.timeline-fill{background:linear-gradient(var(--accent),var(--gold));transform-origin:50% 0}
+.timeline-fill{background:linear-gradient(var(--blue),#7FA6F5);transform-origin:50% 0}
 .step{position:relative;padding:0 0 clamp(36px,5vw,64px)}
 .step:last-child{padding-bottom:0}
-.step-dot{position:absolute;left:-56px;top:2px;width:32px;height:32px;border-radius:50%;background:var(--ivory);border:1px solid var(--line);display:grid;place-items:center;
-  font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;transition:background-color .4s,color .4s,border-color .4s,box-shadow .4s}
-.step.on .step-dot{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 0 6px var(--accent-soft)}
-.step h3{font-size:clamp(24px,2.8vw,34px);font-weight:400}
-.step p{margin-top:8px;color:var(--muted);max-width:52ch}
+.step-dot{position:absolute;left:-56px;top:2px;width:32px;height:32px;border-radius:50%;background:var(--white);border:1px solid var(--line);display:grid;place-items:center;
+  font-size:12px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums;transition:background-color .4s,color .4s,border-color .4s,box-shadow .4s}
+.step.on .step-dot{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 0 6px var(--ice)}
+.step h3{font-size:clamp(24px,2.8vw,34px);font-weight:600}
+.step p{margin-top:8px;color:var(--ink-2);max-width:52ch}
 
 /* ---------- LKP vs LPK ---------- */
 .compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
 .compare .card{padding:clamp(24px,3vw,40px)}
-.compare h3{font-size:clamp(28px,3.2vw,40px);font-weight:400;margin:14px 0 4px}
-.compare .full{font-size:14px;font-weight:600;letter-spacing:.04em;color:var(--muted)}
+.compare h3{font-size:clamp(28px,3.2vw,40px);font-weight:600;margin:14px 0 4px}
+.compare .full{font-size:14px;font-weight:600;letter-spacing:.04em;color:var(--ink-2)}
 .compare ul{display:grid;gap:10px;margin:22px 0 26px;color:var(--ink-2)}
 .compare li{display:flex;gap:12px}
-.compare li::before{content:"";flex:none;width:6px;height:6px;margin-top:.66em;border-radius:50%;background:var(--gold)}
-.here{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:var(--r-pill);background:var(--accent);color:#fff;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.compare li::before{content:"";flex:none;width:6px;height:6px;margin-top:.66em;border-radius:50%;background:var(--blue-soft)}
+.here{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:var(--r-pill);background:var(--blue);color:#fff;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
 .there{display:inline-flex;padding:6px 12px;border-radius:var(--r-pill);border:1px solid var(--line);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
-.gate-note{margin-top:24px;color:var(--muted);font-size:15px}
-.gate-note a{color:var(--accent-strong);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.gate-note{margin-top:24px;color:var(--ink-2);font-size:15px}
+.gate-note a{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 
 /* ---------- FAQ ---------- */
 .faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,96px);align-items:start}
@@ -329,37 +336,37 @@ em,.it{font-style:italic;color:var(--accent);font-weight:400}
 .acc-item{border-bottom:1px solid var(--line)}
 .acc-item h3{font:inherit;letter-spacing:0}
 .acc-btn{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:76px;padding:20px 0;text-align:left;
-  font-family:var(--font-display);font-size:clamp(20px,2.2vw,26px);font-weight:400;letter-spacing:-.01em;line-height:1.25}
+  font-family:var(--font-display);font-size:clamp(20px,2.2vw,26px);font-weight:600;letter-spacing:-.01em;line-height:1.25}
 .acc-ic{position:relative;flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);transition:background-color .3s,border-color .3s,transform .5s var(--ease)}
 .acc-ic::before,.acc-ic::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:currentColor;transform:translate(-50%,-50%);transition:transform .5s var(--ease)}
 .acc-ic::after{transform:translate(-50%,-50%) rotate(90deg)}
-.acc-btn[aria-expanded="true"] .acc-ic{background:var(--ink);border-color:var(--ink);color:#fff}
+.acc-btn[aria-expanded="true"] .acc-ic{background:var(--navy);border-color:var(--navy);color:#fff}
 .acc-btn[aria-expanded="true"] .acc-ic::after{transform:translate(-50%,-50%) rotate(0)}
 .acc-panel{display:grid;grid-template-rows:1fr;transition:grid-template-rows .55s var(--ease)}
 .acc-panel > div{overflow:hidden}
-.acc-panel p{padding:0 56px 26px 0;color:var(--muted);max-width:60ch}
+.acc-panel p{padding:0 56px 26px 0;color:var(--ink-2);max-width:60ch}
 .js .acc-panel{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .55s var(--ease),visibility 0s .55s}
 .js .acc-panel.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .55s var(--ease),visibility 0s}
 
 /* ---------- CTA penutup + footer ---------- */
 .closing{padding-bottom:clamp(24px,4vw,48px)}
-.closing-card{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--r-lg);background:var(--ink);color:#fff;padding:clamp(40px,8vw,112px) clamp(24px,6vw,88px);text-align:center}
-.closing-card::before{content:"";position:absolute;z-index:-1;inset:auto -10% -70% -10%;height:120%;background:radial-gradient(50% 50% at 50% 50%,rgba(170,84,100,.55),transparent 70%)}
-.closing-card .eyebrow{color:var(--gold-soft)}
-.closing-card h2{font-size:clamp(40px,7.4vw,104px);margin:22px auto 22px;max-width:14ch}
-.closing-card h2 em{color:#E8B9BF}
+.closing-card{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--r-lg);background:linear-gradient(160deg,var(--navy) 0%,#14307A 60%,#1F52D6 115%);color:#fff;padding:clamp(40px,8vw,112px) clamp(24px,6vw,88px);text-align:center}
+.closing-card::before{content:"";position:absolute;z-index:-1;inset:auto -10% -70% -10%;height:120%;background:radial-gradient(50% 50% at 50% 50%,rgba(47,107,234,.55),transparent 70%)}
+.closing-card .eyebrow{color:var(--sky)}
+.closing-card h2{font-size:clamp(38px,6.4vw,84px);margin:22px auto 22px;max-width:14ch}
+.closing-card h2 em{color:var(--sky)}
 .closing-card p{color:rgba(255,255,255,.8);max-width:52ch;margin-inline:auto}
 .closing-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:34px}
 .closing .badge{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff;margin-top:0}
-.site-footer{padding:clamp(48px,6vw,80px) 0 28px;font-size:15px}
-.foot-grid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:36px 32px;padding-bottom:44px;border-bottom:1px solid var(--line)}
-.foot-brand .brand{font-size:30px}
-.foot-brand p{margin-top:14px;color:var(--muted);max-width:40ch}
+.site-footer{padding:clamp(48px,6vw,80px) 0 28px;font-size:15px;background:var(--ice-2);border-top:1px solid var(--line);margin-top:clamp(24px,4vw,48px)}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));gap:36px 32px;padding-bottom:44px;border-bottom:1px solid var(--line)}
+.foot-brand .brand{font-size:24px;color:var(--navy)}
+.foot-brand p{margin-top:14px;color:var(--ink-2);max-width:40ch}
 .foot-brand address{font-style:normal;margin-top:18px;color:var(--ink-2);max-width:40ch}
-.foot-h{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-strong);margin-bottom:10px}
-.foot-col a{display:flex;align-items:center;min-height:44px;color:var(--ink-2);transition:color .2s}
-.foot-col a:hover{color:var(--accent-strong)}
-.foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:22px;font-size:13.5px;color:var(--muted)}
+.foot-h{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.foot-col a{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink-2);transition:color .2s}
+.foot-col a:hover{color:var(--blue)}
+.foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:22px;font-size:13.5px;color:var(--ink-2)}
 
 /* ---------- responsif ---------- */
 @media (max-width:1000px){
@@ -367,9 +374,7 @@ em,.it{font-style:italic;color:var(--accent);font-weight:400}
   .menu-btn{display:inline-flex}
   .hero-grid{grid-template-columns:minmax(0,1fr)}
   .hero-visual{justify-self:center;width:min(100%,420px)}
-  .hero-card{left:12px;right:12px;bottom:12px;grid-template-columns:1fr 1fr;gap:14px;padding:16px}
-  .hero-card div+div{padding-left:14px}
-  .hero-card b{font-size:24px}
+  .hero-card{position:relative;left:auto;bottom:auto;width:auto;margin:-64px 12px 0}
   .stock-note{text-align:center}
   .sec-head,.finder-grid,.about-grid,.journey-grid,.faq-grid,.form-grid{grid-template-columns:minmax(0,1fr)}
   .sec-head p{justify-self:start}
@@ -399,16 +404,14 @@ em,.it{font-style:italic;color:var(--accent);font-weight:400}
   .step-dot{left:-48px;width:28px;height:28px}
   .has-cta-bar{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
   .cta-bar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:115;display:grid;grid-template-columns:1fr 1.25fr auto;gap:6px;padding:6px;
-    border-radius:var(--r-pill);background:rgba(255,253,249,.82);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
-    border:1px solid var(--line-soft);box-shadow:var(--shadow-2)}
-  .cta-bar .btn{min-height:48px;padding:10px 12px;font-size:15px}
-  .cta-bar .menu-btn{min-height:48px;border-color:transparent;background:rgba(20,33,61,.06)}
+    border-radius:var(--r-pill);background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+    border:1px solid var(--hairline);box-shadow:var(--shadow-2)}
+  .cta-bar .btn{min-height:48px;padding:10px 12px;font-size:14.5px}
+  .cta-bar .menu-btn{min-height:48px;border-color:transparent;background:rgba(15,36,87,.06)}
   .site-header .menu-btn{display:none}
   .foot-base{flex-direction:column}
 }
 @media (max-width:380px){
-  .hero-card b{font-size:21px}
-  .hero-card span{font-size:10.5px;letter-spacing:.1em}
   .foot-grid{grid-template-columns:minmax(0,1fr)}
 }
 
@@ -446,19 +449,19 @@ em,.it{font-style:italic;color:var(--accent);font-weight:400}
 
 <header class="site-header">
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="LPK MEY, kembali ke atas"><span class="brand-mark" aria-hidden="true"></span>LPK <b>MEY</b></a>
+    <a class="brand" href="#top" aria-label="LPK MEY, kembali ke atas">LPK <span class="pinyon">Mey</span></a>
     <nav aria-label="Menu utama">
       <ul class="nav-links">
         <li><a href="#program">Program</a></li>
         <li><a href="#tentang">Tentang</a></li>
-        <li><a href="#perjalanan">Perjalanan</a></li>
+        <li><a href="#alur">Alur belajar</a></li>
         <li><a href="#faq">FAQ</a></li>
-        <li><a href="#kontak">Kontak</a></li>
       </ul>
     </nav>
     <div class="nav-actions">
       <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-controls="menu-sheet"><i aria-hidden="true"></i>Menu</button>
-      <a class="btn btn-primary btn-sm" href="daftar.html">Daftar</a>
+      <a class="btn btn-ghost btn-sm" href="https://meyjiabirah.vercel.app/">Kembali</a>
+      <a class="btn btn-primary btn-sm" href="daftar.html">Daftar sekarang</a>
     </div>
   </div>
 </header>
@@ -468,9 +471,9 @@ em,.it{font-style:italic;color:var(--accent);font-weight:400}
   <nav class="sheet-panel" aria-label="Menu seluler">
     <a href="#program">Program <small>01</small></a>
     <a href="#tentang">Tentang <small>02</small></a>
-    <a href="#perjalanan">Perjalanan <small>03</small></a>
+    <a href="#alur">Alur belajar <small>03</small></a>
     <a href="#faq">FAQ <small>04</small></a>
-    <a href="#kontak">Kontak <small>05</small></a>
+    <a href="https://meyjiabirah.vercel.app/">Kembali <small>05</small></a>
   </nav>
 </div>
 
@@ -480,29 +483,36 @@ em,.it{font-style:italic;color:var(--accent);font-weight:400}
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow" data-fade>Lembaga Pelatihan Kerja · Tata Kecantikan · Soreang, Kab. Bandung</p>
+      <p class="badge" data-fade><i aria-hidden="true"></i>Angkatan baru dibuka · [TANGGAL MULAI]</p>
       <h1 id="hero-title" data-lines>
-        <span class="line"><span class="line-in">Keterampilan</span></span>
-        <span class="line"><span class="line-in">yang membuatmu</span></span>
+        <span class="line"><span class="line-in">Pelatihan tata</span></span>
+        <span class="line"><span class="line-in">kecantikan yang</span></span>
+        <span class="line"><span class="line-in">bikin kamu</span></span>
         <span class="line"><span class="line-in"><em>siap kerja.</em></span></span>
       </h1>
       <p class="lead" data-fade>Tingkatkan keterampilan, raih sertifikat pelatihan, dan wujudkan karier maupun usaha di bidang kecantikan bersama LPK MEY, Soreang, Kabupaten Bandung.</p>
       <div class="hero-actions" data-fade>
-        <a class="btn btn-primary" href="daftar.html" data-magnetic>Daftar Sekarang
+        <a class="btn btn-primary" href="#program" data-magnetic>Lihat program
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
-        <a class="btn btn-ghost" href="#program">Lihat Program</a>
+        <a class="btn btn-ghost" href="https://wa.me/6285861133614?text=Halo%20LPK%20MEY%2C%20saya%20mau%20konsultasi%20gratis." target="_blank" rel="noopener">Konsultasi gratis</a>
       </div>
-      <p class="badge" data-fade><i aria-hidden="true"></i>Angkatan baru dibuka · [TANGGAL MULAI]</p>
+      <p class="hero-note" data-fade>Instruktur tetap · Didampingi asesor kompetensi · Lanjut uji kompetensi bersama LSP (sertifikasi)</p>
     </div>
     <div class="hero-visual" data-fade>
       <span class="arch-ring" aria-hidden="true"></span>
       <div class="media arch">
         <img src="https://images.unsplash.com/photo-1774660810791-ffabcc531009?auto=format&amp;fit=crop&amp;w=900&amp;q=70" width="900" height="1125" alt="Perias merapikan riasan wajah seorang pengantin" fetchpriority="high" decoding="async" data-parallax>
       </div>
-      <div class="hero-card glass" aria-label="Statistik kunci">
-        <div><b>50–2.000</b><span>lulusan</span></div>
-        <div><b>LSP</b><span>(sertifikasi)</span></div>
-      </div>
+      <aside class="hero-card glass" aria-label="Ringkasan program">
+        <h2>Empat program, pilih jalur yang paling kamu suka.</h2>
+        <ol class="plist">
+          <li><span>Tata Rias Pengantin</span><span>01</span></li>
+          <li><span>Tata Kecantikan Rambut/Salon</span><span>02</span></li>
+          <li><span>Tata Kecantikan Kulit</span><span>03</span></li>
+          <li><span>Spa</span><span>04</span></li>
+        </ol>
+        <p class="hero-card-foot">Kejuruan tata kecantikan: tata rias, rambut, kulit, dan spa.</p>
+      </aside>
     </div>
   </div>
 </section>
@@ -511,10 +521,10 @@ em,.it{font-style:italic;color:var(--accent);font-weight:400}
 <div class="marquee" aria-label="Program pelatihan">
   <div class="marquee-track">
     <div class="marquee-group">
-      <span>Tata Rias Pengantin</span><i aria-hidden="true"></i><span>Tata Kecantikan Rambut/Salon</span><i aria-hidden="true"></i><span>Tata Kecantikan Kulit</span><i aria-hidden="true"></i><span>Spa</span><i aria-hidden="true"></i>
+      <span>Tata Rias Pengantin</span><span class="scr">glowing</span><span>Tata Kecantikan Rambut/Salon</span><span class="scr">elegan</span><span>Tata Kecantikan Kulit</span><span class="scr">grace</span><span>Spa</span><span class="scr">cantik</span>
     </div>
     <div class="marquee-group" aria-hidden="true">
-      <span>Tata Rias Pengantin</span><i></i><span>Tata Kecantikan Rambut/Salon</span><i></i><span>Tata Kecantikan Kulit</span><i></i><span>Spa</span><i></i>
+      <span>Tata Rias Pengantin</span><span class="scr">glowing</span><span>Tata Kecantikan Rambut/Salon</span><span class="scr">elegan</span><span>Tata Kecantikan Kulit</span><span class="scr">grace</span><span>Spa</span><span class="scr">cantik</span>
     </div>
   </div>
 </div>
@@ -546,6 +556,7 @@ em,.it{font-style:italic;color:var(--accent);font-weight:400}
       <article class="card spot program" id="program-rias" data-card>
         <div class="media zoom"><img src="https://images.unsplash.com/photo-1613966802194-d46a163af70d?auto=format&amp;fit=crop&amp;w=1000&amp;q=70" width="1000" height="625" alt="Kuas rias menyapu kelopak mata saat proses merias wajah" loading="lazy" decoding="async"></div>
         <div class="program-body">
+          <span class="program-script">glowing</span>
           <div class="program-top"><h3>Tata Rias Pengantin</h3><span class="program-num" aria-hidden="true">01</span></div>
           <p>Dari riasan dasar sampai rias pengantin lengkap, dengan teknik yang bisa langsung dipakai kerja.</p>
           <ul class="chips" aria-label="Materi"><li class="chip">Analisis wajah</li><li class="chip">Base makeup</li><li class="chip">Rias pengantin</li><li class="chip">Sanggul &amp; busana</li></ul>
@@ -555,6 +566,7 @@ em,.it{font-style:italic;color:var(--accent);font-weight:400}
       <article class="card spot program" id="program-rambut" data-card>
         <div class="media zoom"><img src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?auto=format&amp;fit=crop&amp;w=1000&amp;q=70" width="1000" height="625" alt="Rambut dicuci di bak keramas sebuah salon" loading="lazy" decoding="async"></div>
         <div class="program-body">
+          <span class="program-script">elegan</span>
           <div class="program-top"><h3>Tata Kecantikan Rambut/Salon</h3><span class="program-num" aria-hidden="true">02</span></div>
           <p>Belajar merawat, memotong, dan menata rambut seperti di salon.</p>
           <ul class="chips" aria-label="Materi"><li class="chip">Cuci &amp; perawatan rambut</li><li class="chip">Pangkas dasar</li><li class="chip">Pewarnaan</li><li class="chip">Penataan &amp; sanggul</li></ul>
@@ -564,6 +576,7 @@ em,.it{font-style:italic;color:var(--accent);font-weight:400}
       <article class="card spot program" id="program-kulit" data-card>
         <div class="media zoom"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&amp;fit=crop&amp;w=1000&amp;q=70" width="1000" height="625" alt="Perawatan wajah: masker dioleskan dengan kuas ke kulit wajah" loading="lazy" decoding="async"></div>
         <div class="program-body">
+          <span class="program-script">grace</span>
           <div class="program-top"><h3>Tata Kecantikan Kulit</h3><span class="program-num" aria-hidden="true">03</span></div>
           <p>Kenali jenis kulit dan lakukan perawatan wajah dengan prosedur yang benar.</p>
           <ul class="chips" aria-label="Materi"><li class="chip">Analisis kulit</li><li class="chip">Facial dasar</li><li class="chip">Pijat wajah</li><li class="chip">Konsultasi produk</li></ul>
@@ -573,6 +586,7 @@ em,.it{font-style:italic;color:var(--accent);font-weight:400}
       <article class="card spot program" id="program-spa" data-card>
         <div class="media zoom"><img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&amp;fit=crop&amp;w=1000&amp;q=70" width="1000" height="625" alt="Pijat relaksasi dengan batu hangat di punggung" loading="lazy" decoding="async"></div>
         <div class="program-body">
+          <span class="program-script">cantik</span>
           <div class="program-top"><h3>Spa</h3><span class="program-num" aria-hidden="true">04</span></div>
           <p>Dari pijat relaksasi sampai perawatan tubuh lengkap, dengan prosedur yang aman.</p>
           <ul class="chips" aria-label="Materi"><li class="chip">Pijat relaksasi</li><li class="chip">Perawatan tubuh</li><li class="chip">Aromaterapi</li><li class="chip">Kebersihan &amp; keselamatan kerja</li></ul>
@@ -657,7 +671,7 @@ em,.it{font-style:italic;color:var(--accent);font-weight:400}
       <article class="card spot tile" data-card><span class="tile-k" aria-hidden="true">iv.</span><div><h3>Penempatan kerja</h3><p>(Perusahaan Mitra)</p></div></article>
       <article class="card spot tile gold" data-card><span class="tile-k" aria-hidden="true">v.</span><div><h3>Bahan ajar audio visual</h3><p>Materi didukung bahan ajar audio visual.</p></div></article>
       <article class="card spot tile w3" data-card><span class="tile-k" aria-hidden="true">vi.</span><div><h3>Pertemuan alumni bulanan</h3><p>Alumni tetap terhubung lewat pertemuan bulanan.</p></div></article>
-      <article class="card spot tile w3 tint" data-card><span class="tile-k" aria-hidden="true">vii.</span><div><h3>Lokasi Soreang</h3><p>Jl. Terusan Soreang Cipatik No. 30, Parungserab, Soreang, Kabupaten Bandung.</p></div></article>
+      <article class="card spot tile w3 tint" data-card><span class="tile-k" aria-hidden="true">vii.</span><div><h3>Lokasi Soreang</h3><p>Jl. Terusan Soreang Cipatik No. 30, Panyindangan RT 01 / RW 05, Desa Parungserab, Kecamatan Soreang, Kabupaten Bandung, Jawa Barat.</p></div></article>
     </div>
   </div>
 </section>
@@ -666,12 +680,11 @@ em,.it{font-style:italic;color:var(--accent);font-weight:400}
 <section class="section about" id="tentang" aria-labelledby="tentang-title">
   <div class="wrap">
     <p class="eyebrow">Tentang</p>
-    <h2 class="sr-only" id="tentang-title">Tentang LPK MEY</h2>
     <figure>
       <blockquote class="quote" data-lines>
         <span class="line"><span class="line-in">“Kami telah</span></span>
-        <span class="line"><span class="line-in">melatih <em>50–2.000</em></span></span>
-        <span class="line"><span class="line-in">lulusan.”</span></span>
+        <span class="line"><span class="line-in">melatih <b class="hl">50–2.000</b></span></span>
+        <span class="line"><span class="line-in"><em>lulusan.</em>”</span></span>
       </blockquote>
       <figcaption class="quote-by" data-fade><span><b>Delis Lela Haryati, S.Pd.I, M.Pd</b> — pimpinan LPK MEY</span></figcaption>
     </figure>
@@ -680,24 +693,35 @@ em,.it{font-style:italic;color:var(--accent);font-weight:400}
         <img src="https://images.unsplash.com/photo-1595475884562-073c30d45670?auto=format&amp;fit=crop&amp;w=900&amp;q=70" width="900" height="1125" alt="Peralatan tata rambut: sisir, gunting, dan kuas di tangan penata rambut" loading="lazy" decoding="async" data-parallax>
       </div>
       <div class="about-body" data-fade>
-        <p class="eyebrow">Lembaga pelatihan kecantikan</p>
+        <h2 id="tentang-title">Lembaga pelatihan kecantikan.</h2>
         <p>LPK MEY adalah lembaga pelatihan kerja swasta dengan kejuruan tata kecantikan, mencakup tata rias, kecantikan rambut, kecantikan kulit, dan spa.</p>
         <p>Berlokasi di Soreang, Kabupaten Bandung, pelatihan dijalankan oleh tim instruktur tetap dan didukung asesor kompetensi, sehingga peserta bisa lanjut ke uji kompetensi bersama LSP (sertifikasi).</p>
+        <ul class="chips" aria-label="Keunggulan">
+          <li class="chip">Instruktur tetap</li>
+          <li class="chip">Asesor kompetensi</li>
+          <li class="chip">Bahan ajar audio visual</li>
+          <li class="chip">Pertemuan alumni bulanan</li>
+          <li class="chip">Tim pengelola</li>
+        </ul>
+        <p class="addr">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <span>Jl. Terusan Soreang Cipatik No. 30, Panyindangan RT 01 / RW 05, Desa Parungserab, Kecamatan Soreang, Kabupaten Bandung, Jawa Barat.</span>
+        </p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 9. PERJALANAN -->
-<section class="section" id="perjalanan" aria-labelledby="perjalanan-title">
+<!-- 9. ALUR BELAJAR -->
+<section class="section" id="alur" aria-labelledby="alur-title">
   <div class="wrap journey-grid">
     <div class="journey-intro">
-      <p class="eyebrow">Perjalanan</p>
-      <h2 id="perjalanan-title" data-lines>
+      <p class="eyebrow">Alur belajar</p>
+      <h2 id="alur-title" data-lines>
         <span class="line"><span class="line-in">Dari hari pertama,</span></span>
         <span class="line"><span class="line-in">sampai <em>siap kerja.</em></span></span>
       </h2>
-      <p class="muted" data-fade>Enam tahap yang dijalani setiap peserta, dari orientasi sampai sertifikat.</p>
+      <p class="lead" data-fade>Enam tahap yang dijalani setiap peserta, dari orientasi sampai sertifikat.</p>
       <p class="journey-count" aria-hidden="true"><span id="journey-now">01</span> <small>/ 06</small></p>
     </div>
     <div class="timeline" id="timeline">
@@ -789,7 +813,7 @@ em,.it{font-style:italic;color:var(--accent);font-weight:400}
       <h2 id="kontak-title">Sampai ketemu di <em>kelas.</em></h2>
       <p>Isi formulir, tim kami hubungi lewat WhatsApp untuk konsultasi gratis.</p>
       <div class="closing-actions">
-        <a class="btn btn-light" href="daftar.html" data-magnetic>Daftar Sekarang
+        <a class="btn btn-light" href="daftar.html" data-magnetic>Daftar sekarang
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
         <a class="btn btn-line" href="https://wa.me/6285861133614?text=Halo%20LPK%20MEY%2C%20saya%20mau%20konsultasi%20gratis." target="_blank" rel="noopener">Chat admin di WhatsApp</a>
       </div>
@@ -803,38 +827,30 @@ em,.it{font-style:italic;color:var(--accent);font-weight:400}
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="brand" href="#top">LPK <b>MEY</b></a>
-        <p>Lembaga pelatihan kerja swasta dengan kejuruan tata kecantikan.</p>
-        <address>Jl. Terusan Soreang Cipatik No. 30, Panyindangan RT 01 / RW 05, Desa Parungserab, Kecamatan Soreang, Kabupaten Bandung, Jawa Barat.</address>
+        <a class="brand" href="#top">LPK MEY</a>
+        <address>Jl. Terusan Soreang Cipatik No. 30,<br>Panyindangan RT 01 / RW 05, Desa Parungserab,<br>Kec. Soreang, Kab. Bandung, Jawa Barat</address>
       </div>
-      <nav class="foot-col" aria-label="Program">
-        <p class="foot-h">Program</p>
-        <a href="#program-rias">Tata Rias Pengantin</a>
-        <a href="#program-rambut">Tata Kecantikan Rambut/Salon</a>
-        <a href="#program-kulit">Tata Kecantikan Kulit</a>
-        <a href="#program-spa">Spa</a>
-      </nav>
       <nav class="foot-col" aria-label="Jelajah">
         <p class="foot-h">Jelajah</p>
+        <a href="#program">Program</a>
         <a href="#tentang">Tentang</a>
-        <a href="#perjalanan">Perjalanan</a>
+        <a href="#alur">Alur belajar</a>
         <a href="#faq">FAQ</a>
-        <a href="daftar.html">Daftar</a>
       </nav>
-      <nav class="foot-col" aria-label="MEY lainnya">
-        <p class="foot-h">MEY lainnya</p>
-        <a href="https://lkpmey.vercel.app/">LKP MEY</a>
-        <a href="https://meyjiabirah.vercel.app/">Gerbang MEY</a>
-        <a href="https://wa.me/6285861133614" target="_blank" rel="noopener">WhatsApp admin</a>
+      <nav class="foot-col" aria-label="Kontak">
+        <p class="foot-h">Kontak</p>
+        <a href="https://wa.me/6285861133614" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.2 1.1-1.7 1.2-.4 0-1 .1-1.6-.1a13 13 0 0 1-5.8-4.9c-.6-.9-1-2-.9-2.7.1-.7.5-1.4 1-1.7.2-.1.4-.2.6-.2h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7a9 9 0 0 0 4 3.5c.3.1.5.1.7-.1l.7-.8c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4v.2z"/></svg>WhatsApp</a>
+        <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+        <a href="https://wa.me/6285861133614?text=Halo%20LPK%20MEY%2C%20saya%20mau%20daftar%20kelas." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Daftar kelas</a>
       </nav>
     </div>
-    <div class="foot-base"><span>© 2026 LPK MEY · Soreang, Kabupaten Bandung</span><span>Foto di halaman ini adalah foto ilustrasi.</span></div>
+    <div class="foot-base"><span>© 2026 LPK MEY</span><span>Soreang, Kabupaten Bandung</span><span>Foto di halaman ini adalah foto ilustrasi.</span></div>
   </div>
 </footer>
 
 <div class="cta-bar" role="navigation" aria-label="Aksi cepat">
   <a class="btn btn-ghost" href="#program">Program</a>
-  <a class="btn btn-primary" href="daftar.html">Daftar</a>
+  <a class="btn btn-primary" href="daftar.html">Daftar sekarang</a>
   <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-controls="menu-sheet"><i aria-hidden="true"></i><span class="sr-only">Menu</span></button>
 </div>
 
