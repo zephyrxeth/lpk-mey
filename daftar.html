@@ -5,87 +5,271 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Daftar Kelas — LPK MEY</title>
 <meta name="description" content="Formulir pendaftaran kelas LPK MEY — lembaga pelatihan tata kecantikan di Soreang, Kabupaten Bandung.">
+<meta name="theme-color" content="#FAF6F0">
+<link rel="canonical" href="https://lpkmey.vercel.app/daftar.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="LPK MEY">
+<meta property="og:title" content="Daftar Kelas — LPK MEY">
+<meta property="og:description" content="Formulir pendaftaran kelas LPK MEY — lembaga pelatihan tata kecantikan di Soreang, Kabupaten Bandung.">
+<meta property="og:url" content="https://lpkmey.vercel.app/daftar.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314213D'/%3E%3Cpath d='M16 46V22c0-8 6-12 16-12s16 4 16 12v24' fill='none' stroke='%23E9DCC3' stroke-width='3'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='24' fill='%23FAF6F0'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-  :root{--blue:#1F52D6;--navy:#0F2457;--ice:#E6EEFF;--ice-2:#F1F6FF;--ink:#0B1220;--muted:#5A6478;--line:#E3E9F6;--hairline:#E3E9F6;--grad:linear-gradient(120deg,#1F52D6,#2F6BEA 55%,#7FA6F5)}
-  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{font-family:'Figtree',system-ui,sans-serif;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:640px;margin:0 auto;padding:0 24px}
-  header{background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-  .pinyon{font-family:'Pinyon Script',cursive;font-weight:400;font-size:1.45em;line-height:0;letter-spacing:0}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--ink);text-decoration:none}
-  .brand .mark{width:30px;height:30px;border-radius:9px;background:var(--blue);display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px}
-  main{position:relative;color:#fff;padding:72px 0 88px;min-height:calc(100vh - 68px);background:linear-gradient(160deg,var(--navy) 0%,#14307A 60%,#1F52D6 115%)}
-  main::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.08;mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-  h1{font-weight:700;font-size:clamp(32px,4.6vw,44px);line-height:1.07;letter-spacing:-.028em;margin-top:8px}
-  .script{font-family:'Pinyon Script',cursive;font-weight:400;color:#BBD0FF;position:absolute;left:-4px;top:-0.78em;font-size:1.4em;line-height:1;transform:rotate(-5deg);pointer-events:none}
-  .lead{color:#DCE9FF;margin-top:14px;font-size:16px;max-width:520px}
-  form{background:rgba(255,255,255,.55);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);color:#10254F;border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -12px 24px rgba(255,255,255,.3),0 24px 60px -30px rgba(15,36,87,.35);border-radius:20px;padding:30px;margin-top:36px}
-  .field{margin-bottom:16px}
-  label{display:block;font-size:12.5px;font-weight:600;color:#0F2457;margin-bottom:6px}
-  input,select{width:100%;border:1px solid rgba(255,255,255,.75);border-radius:12px;padding:12px 14px;font:inherit;font-size:14.5px;color:#10254F;background:rgba(255,255,255,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:border-color .15s,box-shadow .15s}
-  input:focus,select:focus{outline:none;border-color:#2F6BEA;box-shadow:0 0 0 3px rgba(31,82,214,.18)}
-  .field-err{font-size:12px;font-weight:600;color:#6E0B0B;margin-top:6px;display:none}
-  form .btn{width:100%;justify-content:center;margin-top:6px}
-  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--grad);color:#fff;font-weight:600;font-size:14px;padding:12px 22px;border-radius:999px;border:0;box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -10px 20px rgba(255,255,255,.16),0 6px 18px -8px rgba(31,82,214,.45);cursor:pointer;transition:transform .15s,filter .15s;font-family:inherit}
-  .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
-  .form-note{font-size:12.5px;font-weight:600;color:#0F2457;margin-top:12px;text-align:center}
+/* ==========================================================================
+   Atelier Soreang — design system MEY (dipakai index.html + daftar.html)
+   Ganti aksen lembaga cukup di blok "AKSEN" di bawah (LPK = rosewood).
+   ========================================================================== */
+:root{
+  /* kanvas & tinta */
+  --ivory:#FAF6F0; --ivory-2:#F3ECE2; --paper:#FFFDF9;
+  --ink:#14213D; --ink-2:#2B3654; --muted:#4F566B;
+  --line:rgba(20,33,61,.14); --line-soft:rgba(20,33,61,.08);
 
-  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
-  .reveal.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}}
+  /* AKSEN — satu-satunya blok yang perlu diganti untuk LKP */
+  --accent:#8A3A4A; --accent-strong:#6E2B3A; --accent-soft:#F1DEDD; --accent-glow:rgba(170,84,100,.22);
+  --gold:#B08D57; --gold-soft:#E9DCC3;
 
-  .curtain{position:fixed;inset:0;z-index:999;pointer-events:none;background:#F1F6FF;transform:translateY(0);animation:curtain .75s .08s cubic-bezier(.76,0,.24,1) forwards}
-  @keyframes curtain{to{transform:translateY(-101%)}}
-  @media (prefers-reduced-motion: reduce){.curtain{display:none}}
+  --font-display:'Fraunces',Georgia,'Times New Roman',serif;
+  --font-body:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
 
-  /* === mobile ergonomics (ref: vercel-labs/web-interface-guidelines, mobile-ux.md) === */
-  html{-webkit-tap-highlight-color:transparent}
-  a,button,input,select{touch-action:manipulation}
-  input,select,textarea{font-size:16px !important} /* cegah auto-zoom iOS */
-  @media(max-width:640px){
-    .btn{padding:13px 22px;min-height:46px}
-    .brand{min-height:44px}
-    .fcol a{padding:11px 0}
-    .fcol.social a{width:44px;height:44px}
-    .ticker-track{gap:34px}
-    header .wrap,.fbase{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
-    .fbase{padding-bottom:max(16px,env(safe-area-inset-bottom))}
+  --r-sm:14px; --r:20px; --r-lg:28px; --r-pill:999px;
+  --shadow-1:0 1px 2px rgba(20,33,61,.04),0 8px 24px -12px rgba(20,33,61,.10);
+  --shadow-2:0 2px 4px rgba(20,33,61,.04),0 28px 60px -28px rgba(20,33,61,.22);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --pad:clamp(20px,5vw,40px);
+  --sec:clamp(72px,11vw,148px);
+  --nav-h:68px;
+}
+@supports (color:oklch(50% .1 10)){
+  :root{
+    --ivory:oklch(97.4% .011 78); --ink:oklch(25.5% .058 265);
+    --accent:oklch(43.5% .105 10); --accent-strong:oklch(36% .095 10);
+    --accent-soft:oklch(91.5% .028 15); --gold:oklch(66.5% .075 78);
   }
-  /* === glass v2 upgrade === */
-  .panel,.badge,.btn.ghost,.nav-cta .btn.ghost{position:relative;overflow:hidden;isolation:isolate;
-    backdrop-filter:blur(28px) saturate(190%) brightness(1.05);-webkit-backdrop-filter:blur(28px) saturate(190%) brightness(1.05)}
-  .panel::before,.badge::before,.btn.ghost::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
-    background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,255,255,.15) 38%,rgba(255,255,255,.05) 62%,rgba(255,255,255,.55));
-    -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:2}
-  .panel::after,.badge::after,.btn.ghost::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
-    background:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,0) 42%,rgba(255,255,255,0) 60%,rgba(255,255,255,.12));
-    box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -1px 1px rgba(255,255,255,.25)}
-  .panel>*{position:relative;z-index:3}
-  .nav-cta .btn.ghost::after{content:none}
-  /* sheen sweep di tombol glass */
-  .nav-cta .btn.ghost{overflow:hidden}
-  .nav-cta .btn.ghost::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;
-    background:linear-gradient(105deg,transparent,rgba(255,255,255,.5),transparent);z-index:1;transform:skewX(-18deg)}
-  .nav-cta .btn.ghost:hover::after{left:130%;transition:left .6s ease}</style>
+}
+
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px);-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto}
+.lenis.lenis-stopped{overflow:hidden}
+body{font-family:var(--font-body);color:var(--ink);background:var(--ivory);line-height:1.65;font-size:16px;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a,button,input,select{touch-action:manipulation}
+ul,ol{list-style:none}
+::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.on-dark :focus-visible{outline-color:var(--gold-soft)}
+
+.wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:var(--pad)}
+.skip{position:absolute;left:16px;top:-80px;z-index:200;background:var(--ink);color:#fff;padding:12px 18px;border-radius:var(--r-pill);font-weight:600;transition:top .2s}
+.skip:focus{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- tipografi ---------- */
+.display,h1,h2{font-family:var(--font-display);font-weight:400;letter-spacing:-.022em;line-height:1.04;font-optical-sizing:auto}
+h1{font-size:clamp(42px,7.4vw,96px)}
+h2{font-size:clamp(34px,5.2vw,64px)}
+h1,h2,h3,p,li,span,b,a{overflow-wrap:break-word}
+h3{font-family:var(--font-display);font-weight:500;letter-spacing:-.012em;line-height:1.2;font-size:clamp(22px,2.4vw,28px)}
+em,.it{font-style:italic;color:var(--accent);font-weight:400}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-strong);line-height:1.5}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;flex:none}
+.eyebrow.plain::before{content:none}
+.lead{font-size:clamp(16px,1.5vw,18.5px);color:var(--ink-2);max-width:56ch}
+.muted{color:var(--muted)}
+.line{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.line-in{display:block;will-change:transform}
+
+/* ---------- tombol ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:13px 26px;
+  border-radius:var(--r-pill);font-weight:600;font-size:15px;line-height:1.2;overflow:hidden;isolation:isolate;white-space:nowrap;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),background-color .25s,color .25s,border-color .25s}
+.btn svg{flex:none;transition:transform .35s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn-primary{background:var(--ink);color:#fff;box-shadow:0 10px 26px -14px rgba(20,33,61,.7)}
+.btn-primary::after{content:"";position:absolute;inset:0;z-index:-1;transform:translateX(-120%) skewX(-18deg);
+  background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.28) 50%,transparent 80%);transition:transform .9s var(--ease)}
+.btn-primary:hover{background:var(--accent-strong);box-shadow:0 16px 34px -16px rgba(110,43,58,.75)}
+.btn-primary:hover::after{transform:translateX(120%) skewX(-18deg)}
+.btn-ghost{border:1px solid var(--line);background:rgba(255,253,249,.6);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink);background:var(--paper)}
+.btn-light{background:var(--ivory);color:var(--ink)}
+.btn-light:hover{background:#fff}
+.btn-line{border:1px solid rgba(255,255,255,.34);color:#fff}
+.btn-line:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.btn-sm{min-height:44px;padding:10px 20px;font-size:14px}
+.link-arrow{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:15px;color:var(--accent-strong);
+  border-bottom:1px solid transparent;transition:gap .3s var(--ease)}
+.link-arrow:hover{gap:13px}
+.link-arrow span{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease);padding-bottom:2px}
+.link-arrow:hover span{background-size:100% 1px}
+
+.badge{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:9px 16px;border-radius:var(--r-pill);border:1px solid var(--line);
+  background:rgba(255,253,249,.6);font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);flex:none}
+.glass{background:rgba(255,253,249,.66);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);
+  border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),var(--shadow-2)}
+
+/* ---------- header / nav ---------- */
+.progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:120;background:transparent;pointer-events:none}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));transform:scaleX(0);transform-origin:0 50%}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(250,246,240,.72);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border-bottom:1px solid var(--line-soft)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:var(--nav-h)}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-family:var(--font-display);font-size:22px;font-weight:500;letter-spacing:.01em}
+.brand b{font-weight:500;font-style:italic;color:var(--accent)}
+.brand-mark{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.nav-links{display:flex;gap:4px}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:var(--r-pill);font-size:14.5px;font-weight:500;color:var(--ink-2);transition:background-color .2s,color .2s}
+.nav-links a:hover{background:rgba(20,33,61,.06);color:var(--ink)}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.menu-btn{display:none;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r-pill);font-weight:600;font-size:14px}
+.menu-btn i{position:relative;width:16px;height:10px;display:block}
+.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform .3s var(--ease)}
+.menu-btn i::before{top:0}.menu-btn i::after{bottom:0}
+.menu-btn[aria-expanded="true"] i::before{transform:translateY(4.25px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] i::after{transform:translateY(-4.25px) rotate(-45deg)}
+
+/* lembar menu mobile (muncul dari bawah, dekat jempol) */
+.sheet{position:fixed;inset:0;z-index:110;visibility:hidden;pointer-events:none}
+.sheet-bg{position:absolute;inset:0;background:rgba(20,33,61,.34);opacity:0;transition:opacity .35s}
+.sheet-panel{position:absolute;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));background:var(--paper);border:1px solid var(--line-soft);
+  border-radius:var(--r-lg);padding:10px;box-shadow:var(--shadow-2);transform:translateY(24px);opacity:0;transition:transform .45s var(--ease),opacity .3s}
+.sheet.open{visibility:visible;pointer-events:auto}
+.sheet.open .sheet-bg{opacity:1}
+.sheet.open .sheet-panel{transform:none;opacity:1}
+.sheet a{display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 18px;border-radius:var(--r-sm);font-family:var(--font-display);font-size:22px}
+.sheet a:active,.sheet a:hover{background:var(--ivory-2)}
+.sheet a small{font-family:var(--font-body);font-size:12px;letter-spacing:.14em;color:var(--muted)}
+
+.cta-bar{display:none}
+
+/* ---------- halaman daftar ---------- */
+.page-form{min-height:100vh;display:flex;flex-direction:column}
+.form-main{flex:1;position:relative;overflow:hidden;isolation:isolate;padding-block:clamp(40px,7vw,96px) clamp(56px,8vw,112px);
+  background:radial-gradient(60% 60% at 90% 0%,var(--accent-soft),transparent 62%),radial-gradient(50% 55% at 0% 100%,var(--gold-soft),transparent 60%),var(--ivory)}
+.form-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
+.form-intro h1{font-size:clamp(40px,6.2vw,80px);margin:22px 0 20px}
+.form-points{display:grid;gap:0;margin-top:34px;border-top:1px solid var(--line)}
+.form-points li{display:flex;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line);color:var(--ink-2)}
+.form-points li b{font-family:var(--font-display);font-style:italic;font-weight:400;color:var(--accent);flex:none;width:28px}
+.form-card{border-radius:var(--r-lg);padding:clamp(24px,3.4vw,40px)}
+.form-card h2{font-size:clamp(26px,3vw,34px);margin-bottom:6px}
+.form-card .sub{color:var(--muted);font-size:15px;margin-bottom:26px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-bottom:8px}
+.field input,.field select{width:100%;min-height:54px;padding:14px 16px;border-radius:var(--r-sm);border:1px solid var(--line);background:rgba(255,253,249,.85);
+  font:inherit;font-size:16px;color:var(--ink);transition:border-color .2s,box-shadow .2s,background-color .2s}
+.field select{appearance:none;-webkit-appearance:none;padding-right:44px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%2314213D' stroke-width='1.6'%3E%3Cpath d='m1 1.5 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.field input::placeholder{color:#636A7B}
+.field input:hover,.field select:hover{border-color:rgba(20,33,61,.4)}
+.field input:focus,.field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);background-color:#fff}
+.field-err{display:none;margin-top:8px;font-size:13.5px;font-weight:600;color:#8E1B2C}
+.form-card .btn{width:100%;margin-top:8px;min-height:56px;font-size:16px;border:0;cursor:pointer;font-family:inherit}
+.form-note{margin-top:14px;text-align:center;font-size:13.5px;color:var(--muted)}
+.fade-up{animation:fadeUp .9s var(--ease) both}
+.fade-up.d1{animation-delay:.12s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}}
+
+/* ---------- responsif ---------- */
+@media (max-width:1000px){
+  .nav-links{display:none}
+  .menu-btn{display:inline-flex}
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-visual{justify-self:center;width:min(100%,420px)}
+  .hero-card{left:12px;right:12px;bottom:12px;grid-template-columns:1fr 1fr;gap:14px;padding:16px}
+  .hero-card div+div{padding-left:14px}
+  .hero-card b{font-size:24px}
+  .stock-note{text-align:center}
+  .sec-head,.finder-grid,.about-grid,.journey-grid,.faq-grid,.form-grid{grid-template-columns:minmax(0,1fr)}
+  .sec-head p{justify-self:start}
+  .journey-intro{position:static}
+  .journey-count{display:none}
+  .about-media{max-width:none;aspect-ratio:16/11}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{padding-inline:0 16px}
+  .stat:nth-child(odd){border-left:0}
+  .stat:nth-child(even){padding-left:20px}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .tile,.tile.w3{grid-column:span 3}
+  .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot-brand{grid-column:1/-1}
+}
+@media (max-width:720px){
+  :root{--nav-h:60px}
+  .programs,.compare{grid-template-columns:minmax(0,1fr)}
+  .tile,.tile.w3,.tile.w6{grid-column:1/-1;min-height:0}
+  .hero-actions .btn,.closing-actions .btn,.finder-actions .btn{flex:1 1 100%}
+  .btn{white-space:normal;text-align:center}
+  .nav-actions .btn{display:none}
+  .nav-actions .btn.keep{display:inline-flex}
+  .acc-panel p{padding-right:0}
+  .timeline{padding-left:48px}
+  .timeline-rail,.timeline-fill{left:13px}
+  .step-dot{left:-48px;width:28px;height:28px}
+  .has-cta-bar{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .cta-bar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:115;display:grid;grid-template-columns:1fr 1.25fr auto;gap:6px;padding:6px;
+    border-radius:var(--r-pill);background:rgba(255,253,249,.82);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+    border:1px solid var(--line-soft);box-shadow:var(--shadow-2)}
+  .cta-bar .btn{min-height:48px;padding:10px 12px;font-size:15px}
+  .cta-bar .menu-btn{min-height:48px;border-color:transparent;background:rgba(20,33,61,.06)}
+  .site-header .menu-btn{display:none}
+  .foot-base{flex-direction:column}
+}
+@media (max-width:380px){
+  .hero-card b{font-size:21px}
+  .hero-card span{font-size:10.5px;letter-spacing:.1em}
+  .foot-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .marquee-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center}
+  .marquee-group{flex-wrap:wrap;justify-content:center}
+  .marquee-group[aria-hidden="true"]{display:none}
+  .js .step{opacity:1}
+  .fade-up{animation:none}
+}
+</style>
 </head>
-<body>
-<div class="curtain" aria-hidden="true"></div>
-<header>
-  <div class="wrap nav" style="max-width:1140px">
-    <a class="brand" href="/">LPK <span class="pinyon">Mey</span></a>
-    <a class="btn" href="https://wa.me/6285861133614?text=Halo%20LPK%20MEY%2C%20saya%20mau%20konsultasi%20gratis." target="_blank" rel="noopener" style="padding:9px 18px">Chat admin</a>
+<body class="page-form">
+<a class="skip" href="#konten">Lompat ke formulir</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="./" aria-label="LPK MEY, kembali ke beranda"><span class="brand-mark" aria-hidden="true"></span>LPK <b>MEY</b></a>
+    <div class="nav-actions">
+      <a class="btn btn-ghost btn-sm" href="./#program">Program</a>
+      <a class="btn btn-primary btn-sm keep" href="https://wa.me/6285861133614?text=Halo%20LPK%20MEY%2C%20saya%20mau%20konsultasi%20gratis." target="_blank" rel="noopener">Chat admin</a>
+    </div>
   </div>
 </header>
-<main>
-  <div class="wrap">
-    <h1>Sampai ketemu di kelas.</h1>
-    <p class="lead">Isi formulir, tim kami hubungi lewat WhatsApp untuk konsultasi gratis.</p>
-    <form id="form-daftar" novalidate>
+<main class="form-main" id="konten">
+  <div class="wrap form-grid">
+    <div class="form-intro fade-up">
+      <p class="eyebrow">Pendaftaran · LPK MEY</p>
+      <h1>Sampai ketemu di <em>kelas.</em></h1>
+      <p class="lead">Isi formulir, tim kami hubungi lewat WhatsApp untuk konsultasi gratis.</p>
+      <p class="badge"><i aria-hidden="true"></i>Angkatan baru dibuka · [TANGGAL MULAI]</p>
+      <ol class="form-points">
+        <li><b aria-hidden="true">01</b><span>Isi nama, nomor WhatsApp, dan program yang diminati.</span></li>
+        <li><b aria-hidden="true">02</b><span>Kirim formulir, lalu lanjut ke WhatsApp admin.</span></li>
+        <li><b aria-hidden="true">03</b><span>Konsultasi gratis bersama tim LPK MEY.</span></li>
+      </ol>
+    </div>
+    <form id="form-daftar" class="form-card glass fade-up d1" novalidate>
+      <h2>Formulir pendaftaran</h2>
+      <p class="sub">Tiga isian singkat.</p>
       <div class="field">
         <label for="nama">Nama lengkap</label>
         <input id="nama" name="nama" type="text" autocomplete="name" placeholder="Nama kamu" required>
@@ -105,7 +289,7 @@
           <option>Spa</option>
         </select>
       </div>
-      <button class="btn" type="submit">Kirim &amp; konsultasi gratis</button>
+      <button class="btn btn-primary" type="submit">Kirim &amp; konsultasi gratis</button>
       <p class="form-note">Terhubung langsung ke WhatsApp admin — tanpa biaya.</p>
     </form>
   </div>
@@ -129,15 +313,24 @@
   });
 </script>
 <script>
-  const f = document.querySelector('form');
-  f.classList.add('reveal');
-  requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('in')));
+  // Preselect program dari URL (daftar.html?program=rias|rambut|kulit|spa).
+  // Hanya memilih opsi yang sudah ada; logika kirim di atas tidak disentuh.
+  (function () {
+    const MAP = {
+      rias: 'Tata Rias Pengantin',
+      rambut: 'Tata Kecantikan Rambut/Salon',
+      kulit: 'Tata Kecantikan Kulit',
+      spa: 'Spa'
+    };
+    const key = (new URLSearchParams(location.search).get('program') || '').toLowerCase();
+    if (MAP[key]) document.getElementById('program').value = MAP[key];
+  })();
 </script>
 <script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
 <script>
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && window.Lenis) {
-    new Lenis({ lerp: .05, autoRaf: true, smoothWheel: true, smoothTouch: true, root: true }); // config sama dgn soundrenaline.id
+    new Lenis({ lerp: .1, autoRaf: true, smoothWheel: true });
   }
 </script>
-<script src="vendor/glisse/liquid-glass.js" defer></script></body>
+</body>
 </html>
